@@ -1,4 +1,4 @@
-<!-- @dsCard group="Feedback" height=280 subtitle="Glass pill at bottom centre, shown for 2600ms" -->
+<!-- @dsCard group="Feedback" height=230 subtitle="Deep Liquid Glass capsule at bottom centre, shown for 2600ms" -->
 <!doctype html>
 <html lang="en-GB">
 <head>
@@ -7,36 +7,18 @@
 <style>
   body { min-height: 0; }
   .demo { padding: 1.5rem; }
-  .demo-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-  .demo-item { margin: 0; }
-  /* Each frame stands in for the viewport. The .toast inside is switched to
-     position: absolute so it sits at the bottom centre of the frame, not the page. */
-  .demo-frame { position: relative; height: 170px; border-radius: var(--radius-lg); border: 1px solid var(--border-soft); display: grid; justify-items: center; align-content: start; padding-top: 2rem; }
-  .demo-frame .toast { position: absolute; }
-  .note { margin-top: .6rem; font-size: .82rem; color: var(--ink-soft); }
-  .note code { font-family: var(--font-mono); font-size: .92em; color: var(--ink); }
+  .note { margin-top: .85rem; font-size: .82rem; color: var(--on-surface-variant); }
+  .note code { font-family: var(--font-mono); font-size: .92em; color: var(--on-surface); }
+  .demo-frame { position: relative; height: 8rem; border-radius: var(--corner-extra-large); overflow: hidden; background: var(--surface-container); }
+  .demo-frame .shapes { inset: 0; }
+  .demo-frame .shape { width: 9rem; left: 42%; top: 1.5rem; }
+  .demo-frame .toast { position: absolute; bottom: 1.25rem; }
 </style>
 </head>
 <body>
-<div class="aurora" aria-hidden="true"></div>
 <div class="demo">
-  <div class="demo-row">
-    <figure class="demo-item">
-      <div class="demo-frame">
-        <h1><a class="hero__name" href="#" data-coming-soon aria-label="Ayooby"><span class="hero__fn">Ayoo</span><span class="hero__ln">by</span></a></h1>
-        <div class="toast" data-toast role="status" aria-live="polite">Coming soon</div>
-      </div>
-      <figcaption class="note">At rest: hidden, <code>opacity: 0</code>, 1rem below its slot</figcaption>
-    </figure>
-    <figure class="demo-item">
-      <div class="demo-frame">
-        <h1><a class="hero__name" href="#" data-coming-soon aria-label="Ayooby"><span class="hero__fn">Ayoo</span><span class="hero__ln">by</span></a></h1>
-        <div class="toast is-visible" data-toast role="status" aria-live="polite">Coming soon</div>
-      </div>
-      <figcaption class="note">After a <code>data-coming-soon</code> click: <code>.is-visible</code>, 2600ms</figcaption>
-    </figure>
-  </div>
-  <p class="note">Preview only: the toast is <code>position: absolute</code> inside each frame. On a page it is <code>position: fixed</code> to the viewport.</p>
+  <div class="demo-frame"><div class="shapes " aria-hidden="true"><span class="shape shape--d"><svg viewBox="0 0 100 100" focusable="false"><path fill="currentColor" d="M39.8 6C45.6 0.8 54.4 0.8 60.2 6C63.1 8.7 67 10.1 71 9.9C78.8 9.6 85.5 15.3 86.6 23C87.1 27 89.2 30.5 92.3 33C98.5 37.7 100 46.4 95.8 53C93.7 56.4 93 60.4 93.8 64.3C95.5 71.9 91.1 79.6 83.7 82C79.9 83.2 76.7 85.8 74.9 89.3C71.2 96.2 63 99.2 55.7 96.3C52.1 94.8 47.9 94.8 44.3 96.3C37 99.2 28.8 96.2 25.1 89.3C23.3 85.8 20.1 83.2 16.3 82C8.9 79.6 4.5 71.9 6.2 64.3C7 60.4 6.3 56.4 4.2 53C0 46.4 1.5 37.7 7.7 33C10.8 30.5 12.9 27 13.4 23C14.5 15.3 21.2 9.6 29 9.9C33 10.1 36.9 8.7 39.8 6Z"/></svg></span><span class="shape shape--b"><svg viewBox="0 0 100 100" focusable="false"><path fill="currentColor" d="M50 9.8C50.5 9.4 51 9.1 51.4 8.7C62.8 0 78.8 1 88.9 11.1C99 21.2 100 37.2 91.3 48.6C90.9 49 90.6 49.5 90.2 50C90.6 50.5 90.9 51 91.3 51.4C100 62.8 99 78.8 88.9 88.9C78.8 99 62.8 100 51.4 91.3C51 90.9 50.5 90.6 50 90.2C49.5 90.6 49 90.9 48.6 91.3C37.2 100 21.2 99 11.1 88.9C1 78.8 0 62.8 8.7 51.4C9.1 51 9.4 50.5 9.8 50C9.4 49.5 9.1 49 8.7 48.6C0 37.2 1 21.2 11.1 11.1C21.2 1 37.2 0 48.6 8.7C49 9.1 49.5 9.4 50 9.8Z"/></svg></span></div><div class="toast is-visible" role="status">Coming soon</div></div>
+  <p class="note"><code>glass-fill-deep</code>, blur 28px, <code>glass-shadow-deep</code>. Rises 1rem and scales from 0.96 on the default spatial spring.</p>
 </div>
 </body>
 </html>

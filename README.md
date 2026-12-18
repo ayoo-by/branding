@@ -1,16 +1,20 @@
 # Ayooby Branding
 
 The single source of the Ayooby brand: the eagle mark, the favicons, and Sage, the
-design system behind ayoo.by. Consumers (the ayoo.by site, the Sage Design System
-artifact) take their values from here and never restate them.
+design system behind ayoo.by and quickna.me. Liquid Glass for the chrome that floats,
+neumorphic surfaces for content, Material 3 Expressive for colour roles, shape and
+motion. Consumers (ayoo.by, quickna.me, the Sage Design System artifact) take their
+values from here and never restate them.
 
 | Path | What |
 | --- | --- |
 | `DESIGN.md` | Sage: intent, usage rules and anti-patterns. Values are named by token. |
-| `tokens/tokens.json` | Every design token (colours in light and dark, type styles, radii, shadows, spacing), with a usage note on each. |
-| `tokens/tokens.css` | Built from `tokens.json`. Custom properties plus the font faces; import it, don't edit it. |
+| `tokens/tokens.json` | Every design token (M3 colour roles in light and dark, type styles, the M3 Expressive corner scale, neumorphic and glass shadows, glass values, state layers, spacing), with a usage note on each. |
+| `tokens/motion.json` | The M3 Expressive springs as CSS `linear()` curves, plus the ambient curve. |
+| `tokens/tokens.css` | Built from both. Custom properties plus the font faces; import it, don't edit it. |
 | `fonts/` | Variable Fraunces and Inter (latin, latin-ext), SIL Open Font Licence. |
 | `icons/` | The 20 Lucide icons Sage uses, stroke 1.8, ISC licence. |
+| `shapes/` | Eight Material 3 Expressive shapes for the backdrop, Apache-2.0. |
 | `eagle-*.svg`, `png/` | The brand mark. |
 | `favicons/` | Favicon set for sites. |
 | `design-system/` | Component guidelines and previews for the Design System artifact. |
@@ -22,7 +26,7 @@ artifact) take their values from here and never restate them.
 bun run build
 ```
 
-Regenerates `tokens/tokens.css` after a change to `tokens/tokens.json`. Commit both.
+Regenerates `tokens/tokens.css` after a change to `tokens/tokens.json` or `tokens/motion.json`. Commit all three.
 
 ```bash
 bun run check
@@ -41,10 +45,10 @@ artifact; the page is read-only, so every change starts here.
 
 ## Use the tokens
 
-Import `tokens/tokens.css` and use the custom properties (`var(--sage-600)`,
-`var(--shadow-glass)`, `var(--font-display)`). It sets the light values on `:root`
-and the dark ones on `:root[data-theme="dark"]`, and loads the fonts from
-`../fonts/`, so keep `tokens/` and `fonts/` side by side.
+Import `tokens/tokens.css` and use the custom properties (`var(--primary)`,
+`var(--neu-raised)`, `var(--spring-fast-spatial)`, `var(--font-display)`). It sets
+the light values on `:root` and the dark ones on `:root[data-theme="dark"]`, and
+loads the fonts from `../fonts/`, so keep `tokens/` and `fonts/` side by side.
 
 ayoo.by does this through its `branding` submodule and Hugo mounts:
 
@@ -58,7 +62,12 @@ ayoo.by does this through its `branding` submodule and Hugo mounts:
 [[module.mounts]]
   source = 'branding/icons'
   target = 'assets/sage/icons'
+[[module.mounts]]
+  source = 'branding/shapes'
+  target = 'assets/sage/shapes'
 ```
+
+quickna.me imports the same files as Worker modules from its own `branding` submodule.
 
 Bump the submodule to pick up a change: `git submodule update --remote branding`.
 
@@ -71,8 +80,8 @@ a forked tail.
 
 | File | Use |
 |------|-----|
-| `eagle-light.svg` | Eagle sage `#51613f` (`sage-700`) on beige `#f3f0e7` (`bg`); shield tint @ 0.10 (light scheme) |
-| `eagle-dark.svg`  | Eagle sage `#a7bf8f` (`sage-600`) on navy `#0f1622` (`bg`); shield tint @ 0.13 (dark scheme) |
+| `eagle-light.svg` | Eagle sage `#51613f` on beige `#f3f0e7` (light `surface`); shield tint @ 0.10 (light scheme) |
+| `eagle-dark.svg`  | Eagle sage `#a7bf8f` on navy `#0f1622` (dark `surface`); shield tint @ 0.13 (dark scheme) |
 | `eagle-mark.svg`  | Transparent; eagle + tint use `fill="currentColor"` (tint @ 0.14): drop in anywhere |
 | `png/eagle-{light,dark}-{32,64,180,256,512,1024}.png` | Raster exports (favicon → hero) |
 
@@ -80,8 +89,7 @@ a forked tail.
 follows automatically via `currentColor`:
 
 ```css
-.brand-mark { color: var(--sage-700); }      /* light */
-[data-theme="dark"] .brand-mark { color: var(--sage-600); }
+.brand-mark { color: var(--primary); }  /* Follows the theme. */
 ```
 
 - Vector is the source of truth; PNGs are regenerable from the SVGs.
@@ -118,5 +126,5 @@ from its site root through the `branding` submodule, and its `<head>` links live
 
 The brand mark, wordmark and other Ayooby brand assets are not openly licensed: see
 `LICENCE.md`. Its "Third-party components" section carves out `fonts/` (SIL Open
-Font License 1.1, `fonts/OFL-*.txt`) and `icons/` (ISC, `icons/LICENSE`), which
-keep their own licences.
+Font License 1.1, `fonts/OFL-*.txt`), `icons/` (ISC, `icons/LICENSE`) and `shapes/`
+(Apache-2.0, `shapes/LICENSE`), which keep their own licences.

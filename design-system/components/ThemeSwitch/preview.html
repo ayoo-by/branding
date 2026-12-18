@@ -1,4 +1,4 @@
-<!-- @dsCard group="Actions" height=396 subtitle="Light, system, dark: frosted in the nav, solid sage on the hero" -->
+<!-- @dsCard group="Navigation" height=330 subtitle="M3 Expressive connected toggles: overlay track on the nav, tinted on the hero" -->
 <!doctype html>
 <html lang="en-GB">
 <head>
@@ -6,83 +6,31 @@
 <title>ThemeSwitch preview</title>
 <style>
   body { min-height: 0; }
-  .demo { display: grid; gap: .75rem; padding: 1.5rem 1.5rem 1.75rem; }
-  .demo-row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.8rem; padding-inline: 1.5rem; border: 1px solid var(--border-glass); border-radius: var(--radius-lg); }
-  .demo-chips { display: flex; align-items: center; gap: .6rem; }
-  .note { font-size: .82rem; color: var(--ink-soft); max-width: 30rem; }
-  .note strong { display: block; font-weight: 500; color: var(--ink); font-size: .88rem; }
-  .note code { font-family: var(--font-mono); font-size: .92em; }
-  /* Mobile cycle chip: shown at every width here (the site shows it inside .nav below 760px). */
-  .demo .theme-cycle { display: inline-flex; }
-  /* Stand-in for html[data-theme-pref]: each chip shows the icon for one preference. */
-  .demo .theme-cycle[data-demo-pref] .theme-cycle__ico { display: none; }
-  .demo .theme-cycle[data-demo-pref="light"] .theme-cycle__ico[data-for="light"],
-  .demo .theme-cycle[data-demo-pref="auto"] .theme-cycle__ico[data-for="auto"],
-  .demo .theme-cycle[data-demo-pref="dark"] .theme-cycle__ico[data-for="dark"] { display: inline-flex; }
-  /* Hover stand-in, same value as .theme-cycle:hover. */
-  .demo .theme-cycle.is-hover { color: var(--sage-invert); }
+  .demo { padding: 1.5rem; }
+  .note { margin-top: .85rem; font-size: .82rem; color: var(--on-surface-variant); }
+  .note code { font-family: var(--font-mono); font-size: .92em; color: var(--on-surface); }
+  .demo-row { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; }
+  .demo-cell { display: flex; flex-direction: column; gap: .6rem; align-items: flex-start; }
+  .demo-glass { padding: .4rem; border-radius: var(--corner-full); }
+  .demo-hero { position: relative; padding: 1.25rem 1.5rem; border-radius: var(--corner-extra-large); overflow: hidden; background: var(--surface-container); }
+  .demo-hero .shapes { inset: 0; }
+  .demo-hero .shape { width: 7rem; left: -1rem; top: -2rem; }
+  .demo-hero .hero__topbar { position: static; padding: 0; }
+  .demo-hero .hero__stage { padding: 1rem 1.25rem; border-radius: var(--corner-extra-large); }
+  /* Press stand-in: what :active sets on an option. */
+  .demo .theme-switch__btn.demo-press { border-radius: var(--corner-small); }
+  .demo .theme-switch__btn.demo-press::before { opacity: var(--state-pressed); }
+  .demo-cap { font-size: .78rem; color: var(--on-surface-variant); }
 </style>
 </head>
 <body>
-<div class="aurora" aria-hidden="true"></div>
 <div class="demo">
-
   <div class="demo-row">
-    <p class="note"><strong>In the nav: frosted chip</strong>System selected: <code>surface-2</code> fill, <code>sage-700</code> icon</p>
-    <div class="theme-switch" role="group" aria-label="Colour theme">
-      <button class="theme-switch__btn" type="button" data-theme-set="light" aria-label="Light theme" title="Light" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
-      <button class="theme-switch__btn is-active" type="button" data-theme-set="auto" aria-label="Match system theme" title="System" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></button>
-      <button class="theme-switch__btn" type="button" data-theme-set="dark" aria-label="Dark theme" title="Dark" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 009 9 9 9 0 11-9-9z"/></svg></button>
-    </div>
+    <div class="demo-cell"><div class="glass demo-glass"><div class="theme-switch" role="group" aria-label="Colour theme"><button class="theme-switch__btn" type="button" data-theme-set="light" aria-label="Light theme" aria-pressed="false" title="Light"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button><button class="theme-switch__btn is-active" type="button" data-theme-set="auto" aria-label="Match system theme" aria-pressed="true" title="System"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></button><button class="theme-switch__btn" type="button" data-theme-set="dark" aria-label="Dark theme" aria-pressed="false" title="Dark"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div></div><span class="demo-cap">Nav, System selected (corner-medium)</span></div>
+    <div class="demo-cell"><div class="glass demo-glass"><div class="theme-switch" role="group" aria-label="Colour theme"><button class="theme-switch__btn demo-press" type="button" data-theme-set="light" aria-label="Light theme" aria-pressed="false" title="Light"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button><button class="theme-switch__btn" type="button" data-theme-set="auto" aria-label="Match system theme" aria-pressed="false" title="System"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></button><button class="theme-switch__btn is-active" type="button" data-theme-set="dark" aria-label="Dark theme" aria-pressed="true" title="Dark"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div></div><span class="demo-cap">Nav, Light pressed (corner-small)</span></div>
+    <div class="demo-cell"><div class="demo-hero"><div class="shapes " aria-hidden="true"><span class="shape shape--d"><svg viewBox="0 0 100 100" focusable="false"><path fill="currentColor" d="M39.8 6C45.6 0.8 54.4 0.8 60.2 6C63.1 8.7 67 10.1 71 9.9C78.8 9.6 85.5 15.3 86.6 23C87.1 27 89.2 30.5 92.3 33C98.5 37.7 100 46.4 95.8 53C93.7 56.4 93 60.4 93.8 64.3C95.5 71.9 91.1 79.6 83.7 82C79.9 83.2 76.7 85.8 74.9 89.3C71.2 96.2 63 99.2 55.7 96.3C52.1 94.8 47.9 94.8 44.3 96.3C37 99.2 28.8 96.2 25.1 89.3C23.3 85.8 20.1 83.2 16.3 82C8.9 79.6 4.5 71.9 6.2 64.3C7 60.4 6.3 56.4 4.2 53C0 46.4 1.5 37.7 7.7 33C10.8 30.5 12.9 27 13.4 23C14.5 15.3 21.2 9.6 29 9.9C33 10.1 36.9 8.7 39.8 6Z"/></svg></span><span class="shape shape--b"><svg viewBox="0 0 100 100" focusable="false"><path fill="currentColor" d="M50 9.8C50.5 9.4 51 9.1 51.4 8.7C62.8 0 78.8 1 88.9 11.1C99 21.2 100 37.2 91.3 48.6C90.9 49 90.6 49.5 90.2 50C90.6 50.5 90.9 51 91.3 51.4C100 62.8 99 78.8 88.9 88.9C78.8 99 62.8 100 51.4 91.3C51 90.9 50.5 90.6 50 90.2C49.5 90.6 49 90.9 48.6 91.3C37.2 100 21.2 99 11.1 88.9C1 78.8 0 62.8 8.7 51.4C9.1 51 9.4 50.5 9.8 50C9.4 49.5 9.1 49 8.7 48.6C0 37.2 1 21.2 11.1 11.1C21.2 1 37.2 0 48.6 8.7C49 9.1 49.5 9.4 50 9.8Z"/></svg></span></div><div class="hero__stage"><div class="hero__topbar"><div class="theme-switch" role="group" aria-label="Colour theme"><button class="theme-switch__btn" type="button" data-theme-set="light" aria-label="Light theme" aria-pressed="false" title="Light"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button><button class="theme-switch__btn is-active" type="button" data-theme-set="auto" aria-label="Match system theme" aria-pressed="true" title="System"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></button><button class="theme-switch__btn" type="button" data-theme-set="dark" aria-label="Dark theme" aria-pressed="false" title="Dark"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div></div></div></div><span class="demo-cap">Hero: primary glass, the stage's one tinted control</span></div>
   </div>
-
-  <div class="demo-row">
-    <p class="note"><strong>On the hero topbar: solid sage</strong><code>sage-600</code> in light, <code>sage-500</code> in dark, selected has a translucent fill</p>
-    <div class="hero__topbar">
-      <div class="theme-switch" role="group" aria-label="Colour theme">
-        <button class="theme-switch__btn" type="button" data-theme-set="light" aria-label="Light theme" title="Light" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
-        <button class="theme-switch__btn is-active" type="button" data-theme-set="auto" aria-label="Match system theme" title="System" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></button>
-        <button class="theme-switch__btn" type="button" data-theme-set="dark" aria-label="Dark theme" title="Dark" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 009 9 9 9 0 11-9-9z"/></svg></button>
-      </div>
-    </div>
-  </div>
-
-  <div class="demo-row">
-    <p class="note"><strong>Below 760px: cycle chip</strong>One icon for the current preference: light, system, dark, then hover</p>
-    <div class="demo-chips">
-      <button class="theme-cycle" type="button" data-theme-cycle data-demo-pref="light" aria-label="Change colour theme">
-        <span class="theme-cycle__ico" data-for="light"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
-        <span class="theme-cycle__ico" data-for="auto"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span>
-        <span class="theme-cycle__ico" data-for="dark"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 009 9 9 9 0 11-9-9z"/></svg></span>
-      </button>
-      <button class="theme-cycle" type="button" data-theme-cycle data-demo-pref="auto" aria-label="Change colour theme">
-        <span class="theme-cycle__ico" data-for="light"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
-        <span class="theme-cycle__ico" data-for="auto"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span>
-        <span class="theme-cycle__ico" data-for="dark"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 009 9 9 9 0 11-9-9z"/></svg></span>
-      </button>
-      <button class="theme-cycle" type="button" data-theme-cycle data-demo-pref="dark" aria-label="Change colour theme">
-        <span class="theme-cycle__ico" data-for="light"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
-        <span class="theme-cycle__ico" data-for="auto"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span>
-        <span class="theme-cycle__ico" data-for="dark"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 009 9 9 9 0 11-9-9z"/></svg></span>
-      </button>
-      <button class="theme-cycle is-hover" type="button" data-theme-cycle data-demo-pref="auto" aria-label="Change colour theme">
-        <span class="theme-cycle__ico" data-for="light"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
-        <span class="theme-cycle__ico" data-for="auto"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span>
-        <span class="theme-cycle__ico" data-for="dark"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 009 9 9 9 0 11-9-9z"/></svg></span>
-      </button>
-    </div>
-  </div>
-
-  <div class="demo-row">
-    <p class="note"><strong>Labs pill on the hero topbar</strong>Two joined links, both drawn in the selected style</p>
-    <div class="hero__topbar">
-      <div class="theme-switch labs-pill" role="group" aria-label="Ayoo by Labs">
-        <a class="theme-switch__btn is-active" href="#labs-github" aria-label="Ayoo by Labs on GitHub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8.0 00-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35.0-3.5.0.0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 1 5 1 5 1c-.3 1.15-.3 2.35.0 3.5A5.4 5.4.0 004 8c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 16.38 9 17v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
-        <a class="theme-switch__btn is-active" href="#labs" aria-label="Ayoo by Labs"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2v6a2 2 0 00.245.96l5.51 10.08A2 2 0 0118 22H6a2 2 0 01-1.755-2.96l5.51-10.08A2 2 0 0010 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></a>
-      </div>
-    </div>
-  </div>
-
+  <p class="note">Round at rest, <code>corner-small</code> while pressed, <code>corner-medium</code> when selected, on the fast spatial spring. Selection is a fill and a shape change, with <code>aria-pressed</code>.</p>
 </div>
 </body>
 </html>

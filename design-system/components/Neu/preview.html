@@ -1,0 +1,30 @@
+<!-- @dsCard group="Foundations" height=330 subtitle="Neumorphic surfaces for content: raised to press, inset to type into or read" -->
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Neu preview</title>
+<style>
+  body { min-height: 0; }
+  .demo { padding: 1.5rem; }
+  .note { margin-top: .85rem; font-size: .82rem; color: var(--on-surface-variant); }
+  .note code { font-family: var(--font-mono); font-size: .92em; color: var(--on-surface); }
+  .demo-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.75rem; padding: .75rem .5rem; }
+  .demo-tile { height: 7.5rem; display: grid; place-items: center; text-align: center; font-size: .82rem; color: var(--on-surface-variant); padding: .75rem; }
+  .demo-tile strong { display: block; color: var(--on-surface); font-weight: 600; font-size: .9rem; }
+  .demo-lg { box-shadow: var(--neu-raised-lg); border-radius: var(--corner-extra-large-increased); }
+  .demo-xl { box-shadow: var(--neu-raised-xl); border-radius: var(--corner-extra-large-increased); }
+</style>
+</head>
+<body>
+<div class="demo">
+  <div class="demo-row">
+    <div class="neu demo-tile"><div><strong>Raised</strong><code>neu-raised</code></div></div>
+    <div class="neu demo-tile demo-lg"><div><strong>Raised, large</strong><code>neu-raised-lg</code>: cards</div></div>
+    <div class="neu demo-tile demo-xl"><div><strong>Hovered</strong><code>neu-raised-xl</code></div></div>
+    <div class="neu neu--inset demo-tile"><div><strong>Inset</strong><code>neu-inset</code>: fields, a held card</div></div>
+  </div>
+  <p class="note">The fill is the canvas (<code>surface</code>), lit from the upper left by <code>neu-highlight</code> and shaded to the lower right by <code>neu-shade</code>, both from the canvas's own hue. No border. Only ever on the canvas, or inside an opaque <code>surface</code> tray.</p>
+</div>
+</body>
+</html>

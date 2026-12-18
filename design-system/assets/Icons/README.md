@@ -1,6 +1,6 @@
 # Icons
 
-The theme's whole icon set, copied from its icon partial (`themes/sage/layouts/_partials/icon.html`): Lucide icons (ISC licence) on a 24px grid at `stroke-width` 1.8, round caps and joins, no fill. Each is single ink in `currentColor`: inline the SVG and set CSS `color` (`ink` at rest, `sage-700` for active or accent states). Shown through an image tag they render black.
+The theme's whole icon set, copied from its icon partial (`themes/sage/layouts/_partials/icon.html`): Lucide icons (ISC licence) on a 24px grid at `stroke-width` 1.8, round caps and joins, no fill. Each is single ink in `currentColor`: inline the SVG and set CSS `color` (`on-surface` or `on-surface-variant` at rest, `primary` for active or accent states). Shown through an image tag they render black.
 
 - `github`, `linkedin`, `twitter`, `telegram`, `instagram`, `mail`, `globe`, `rss`: social chips. The site config names which ones appear; today that is mail, github, instagram, linkedin and telegram. `telegram` is a custom paper plane, not Lucide's `send`.
 - `sun`, `moon`, `monitor`: the three theme-switch options (light, dark, system).

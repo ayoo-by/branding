@@ -1,4 +1,4 @@
-<!-- @dsCard group="Navigation" height=627 subtitle="Newer and older post as glass blocks at opposite ends" -->
+<!-- @dsCard group="Navigation" height=300 subtitle="Newer and older post as neumorphic blocks at opposite ends" -->
 <!doctype html>
 <html lang="en-GB">
 <head>
@@ -6,44 +6,24 @@
 <title>Pager preview</title>
 <style>
   body { min-height: 0; }
-  .demo { padding: 0 1.5rem 1.5rem; }
-  /* Hover stand-in: the exact values of .pager a:hover .glass. */
-  .demo .pager a.is-hover .glass { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
-  /* Focus stand-in: the global :focus-visible ring on the block-level link. */
-  .demo .pager a.is-focus { outline: 2px solid var(--sage-500); outline-offset: 3px; border-radius: 6px; }
-  .note { max-width: 44rem; margin: .8rem auto 0; font-size: .82rem; color: var(--ink-soft); }
-  .note code { font-family: var(--font-mono); font-size: .92em; color: var(--ink); }
+  .demo { padding: 1.5rem; }
+  .note { margin-top: .85rem; font-size: .82rem; color: var(--on-surface-variant); }
+  .note code { font-family: var(--font-mono); font-size: .92em; color: var(--on-surface); }
+  .demo .pager { margin-top: .5rem; }
+  .demo .pager a.demo-hover .neu { box-shadow: var(--neu-raised-xl); }
+  .demo .pager a.demo-press .neu { box-shadow: var(--neu-inset); border-radius: var(--corner-large); }
 </style>
 </head>
 <body>
-<div class="aurora" aria-hidden="true"></div>
 <div class="demo">
   <nav class="pager" aria-label="Post navigation">
-    <div class="prev">
-      <a href="#small-mcp-servers-for-claude-code"><span class="glass"><small>← Newer</small><strong>Small MCP servers for Claude Code</strong></span></a>
-    </div>
-    <div class="next">
-      <a href="#building-quickna-me"><span class="glass"><small>Older →</small><strong>Building quickna.me</strong></span></a>
-    </div>
+    <div class="prev"><a href="#newer"><span class="neu"><small>← Newer</small><strong>Running HTTP/3 on a hardened NGINX</strong></span></a></div>
+    <div class="next"><a href="#older"><span class="neu"><small>Older →</small><strong>Signing your own kernels for Secure Boot</strong></span></a></div>
   </nav>
-  <p class="note">The flex items are the two <code>div</code>s, so <code>.pager a { flex: 1 }</code> never applies. Each block is as wide as its title and <code>space-between</code> pushes them to opposite ends.</p>
-  <nav class="pager" aria-label="Post navigation">
-    <div class="prev">
-      <a href="#what-supporting-dns-for-route-53-taught-me"><span class="glass"><small>← Newer</small><strong>What two years of supporting DNS for Route 53 taught me about outages</strong></span></a>
-    </div>
-    <div class="next">
-      <a class="is-hover" href="#running-http3-on-zestginx"><span class="glass"><small>Older →</small><strong>Running HTTP/3 on zestginx, a hardened NGINX</strong></span></a>
-    </div>
+  <nav class="pager" aria-label="Post navigation, states">
+    <div class="prev"><a class="demo-hover" href="#newer"><span class="neu"><small>← Newer</small><strong>Hovered: extruded to neu-raised-xl</strong></span></a></div>
+    <div class="next"><a class="demo-press" href="#older"><span class="neu"><small>Older →</small><strong>Pressed: inset, corner-large</strong></span></a></div>
   </nav>
-  <p class="note">Long titles: both divs shrink in proportion to their width and the titles wrap; they do not become equal halves. Older shows the hover stand-in: lifted 3px onto <code>shadow-lift</code>, fill unchanged.</p>
-  <nav class="pager" aria-label="Post navigation">
-    <div class="prev">
-    </div>
-    <div class="next">
-      <a class="is-focus" href="#sending-my-first-linux-kernel-patch"><span class="glass"><small>Older →</small><strong>Sending my first Linux kernel patch</strong></span></a>
-    </div>
-  </nav>
-  <p class="note">One neighbour: the empty <code>div.prev</code> keeps its place, so the lone block stays at the right at its own width. Shown with the focus stand-in: the link is block-level, so the ring wraps the whole block.</p>
 </div>
 </body>
 </html>

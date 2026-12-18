@@ -6,20 +6,20 @@
 <title>Sage</title>
 <style>
   html, body { margin: 0; height: 100%; }
-  body { min-height: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); overflow: hidden; }
+  body { min-height: 0; background: var(--surface); color: var(--on-surface); font-family: var(--font-sans); overflow: hidden; }
   .cover { position: relative; width: 960px; height: 288px; overflow: hidden; }
   .art { position: absolute; top: 0; left: 480px; width: 480px; height: 288px; }
   .art svg { display: block; }
-  .sage6 { fill: var(--sage-600); }
-  .sage7 { fill: var(--sage-700); }
-  .sage3 { fill: var(--sage-300); }
-  .ink { fill: var(--ink); }
-  .ground { fill: var(--bg); }
-  .xl { rx: var(--radius-xl); }
-  .lg { rx: var(--radius-lg); }
+  .primary { fill: var(--primary); }
+  .primary-container { fill: var(--primary-container); }
+  .secondary-container { fill: var(--secondary-container); }
+  .tertiary-container { fill: var(--tertiary-container); }
+  .ink { fill: var(--on-surface); }
+  .xxl { rx: var(--corner-extra-extra-large); }
+  .xlp { rx: var(--corner-extra-large-increased); }
   .words { position: absolute; left: 48px; bottom: 40px; max-width: 440px; }
-  .name { margin: 0; font-family: var(--font-display); font-size: 120px; line-height: .92; font-weight: 500; letter-spacing: -0.035em; color: var(--ink); font-optical-sizing: auto; }
-  .tagline { margin: 16px 0 0 4px; font-size: 14px; line-height: 20px; color: var(--ink-soft); }
+  .name { margin: 0; font-family: var(--font-display); font-size: 120px; line-height: .92; font-weight: 600; letter-spacing: -0.035em; color: var(--on-surface); font-optical-sizing: auto; }
+  .tagline { margin: 16px 0 0 4px; font-size: 14px; line-height: 20px; color: var(--on-surface-variant); }
 </style>
 </head>
 <body>
@@ -27,27 +27,22 @@
 <div class="art">
 <svg viewBox="0 0 480 288" width="480" height="288" aria-hidden="true">
 <!--
-  blocks      sage-600 224x304 slab bled off the top (the accent people know, largest) · ink 208x160 deep block · sage-300 208x128 tint bled off the top · sage-700 and sage-600 corner discs · about 39% of 960x288
-  arrangement one tall sage slab beside a stacked pair (tint over ink), bottoms on one line 2rem above the edge, 1rem gutters
-  pattern     the hero's faux-cutout corner, from "the centred hero + single faux-cutout corner is the composition": each lower block has its bottom-right corner carved out by the ground with a concave inner radius and two concave fillets, a corner disc inside (notches at least twice their carve radius tall), like .hero-corner and .hero-corner__circle
-  scales      gutters 1rem (16); slab corners radius-xl, tint corners radius-lg; carve radius 3rem (48, the corner's --cr from 640px) on the slab and 2rem (32, its --cr below 640px) on the ink block
+  blocks      primary 224x304 slab bled off the top (the accent people know, largest) · on-surface 208x160 deep block · tertiary-container 208x128 tint bled off the top · about 39% of 960x288
+  arrangement one tall slab beside a stacked pair (tint over ink), bottoms on one line 2rem above the edge, 1rem gutters
+  pattern     the system's own Material 3 Expressive shapes (shapes/), from "drifting Material shapes give the glass something to bend": cookie-9 in primary-container over the slab, clover-4 in secondary-container over the ink block, pill in primary over the tint, each crossing a block edge as the hero field's shapes cross the seam
+  scales      gutters 1rem (16); slab and ink corners corner-extra-extra-large (48), tint corners corner-extra-large-increased (32); shapes from the 100-unit shape box at 1.3, 1.0 and 0.62
 -->
-<rect class="sage6 xl" x="16" y="-48" width="224" height="304"/>
-<rect class="sage3 lg" x="256" y="-48" width="208" height="128"/>
-<rect class="ink xl" x="256" y="96" width="208" height="160"/>
-<path class="ground" d="M176,156 H241 V257 H128 V204 A48,48 0 0 1 176,156 Z"/>
-<path class="ground" d="M240,156 V108 A48,48 0 0 1 192,156 Z"/>
-<path class="ground" d="M128,256 H80 A48,48 0 0 0 128,208 Z"/>
-<path class="ground" d="M408,184 H465 V257 H376 V216 A32,32 0 0 1 408,184 Z"/>
-<path class="ground" d="M464,184 V152 A32,32 0 0 1 432,184 Z"/>
-<path class="ground" d="M376,256 H344 A32,32 0 0 0 376,224 Z"/>
-<circle class="sage7" cx="186" cy="208" r="22"/>
-<circle class="sage6" cx="422" cy="222" r="15"/>
+<rect class="primary xxl" x="16" y="-48" width="224" height="304"/>
+<rect class="tertiary-container xlp" x="256" y="-48" width="208" height="128"/>
+<rect class="ink xxl" x="256" y="96" width="208" height="160"/>
+<path class="primary-container" transform="translate(70 128) scale(1.3)" d="M39.8 6C45.6 0.8 54.4 0.8 60.2 6C63.1 8.7 67 10.1 71 9.9C78.8 9.6 85.5 15.3 86.6 23C87.1 27 89.2 30.5 92.3 33C98.5 37.7 100 46.4 95.8 53C93.7 56.4 93 60.4 93.8 64.3C95.5 71.9 91.1 79.6 83.7 82C79.9 83.2 76.7 85.8 74.9 89.3C71.2 96.2 63 99.2 55.7 96.3C52.1 94.8 47.9 94.8 44.3 96.3C37 99.2 28.8 96.2 25.1 89.3C23.3 85.8 20.1 83.2 16.3 82C8.9 79.6 4.5 71.9 6.2 64.3C7 60.4 6.3 56.4 4.2 53C0 46.4 1.5 37.7 7.7 33C10.8 30.5 12.9 27 13.4 23C14.5 15.3 21.2 9.6 29 9.9C33 10.1 36.9 8.7 39.8 6Z"/>
+<path class="secondary-container" transform="translate(318 132) scale(1)" d="M50 9.8C50.5 9.4 51 9.1 51.4 8.7C62.8 0 78.8 1 88.9 11.1C99 21.2 100 37.2 91.3 48.6C90.9 49 90.6 49.5 90.2 50C90.6 50.5 90.9 51 91.3 51.4C100 62.8 99 78.8 88.9 88.9C78.8 99 62.8 100 51.4 91.3C51 90.9 50.5 90.6 50 90.2C49.5 90.6 49 90.9 48.6 91.3C37.2 100 21.2 99 11.1 88.9C1 78.8 0 62.8 8.7 51.4C9.1 51 9.4 50.5 9.8 50C9.4 49.5 9.1 49 8.7 48.6C0 37.2 1 21.2 11.1 11.1C21.2 1 37.2 0 48.6 8.7C49 9.1 49.5 9.4 50 9.8Z"/>
+<path class="primary" transform="translate(392 -8) scale(0.62) rotate(30 50 50)" d="M61.6 0.5C81.6 2.5 97.5 18.4 99.5 38.4C99.7 39.9 99.8 41.3 100 42.8C99.9 54.4 95.3 65.5 87.1 73.7C82.6 78.1 78.1 82.6 73.7 87.1C65.5 95.3 54.4 99.9 42.8 100C41.3 99.8 39.9 99.7 38.4 99.5C18.4 97.5 2.5 81.6 0.5 61.6C0.3 60.1 0.2 58.7 0 57.2C0.1 45.6 4.7 34.5 12.9 26.3C17.4 21.9 21.9 17.4 26.3 12.9C34.5 4.7 45.6 0.1 57.2 0C58.7 0.2 60.1 0.3 61.6 0.5Z"/>
 </svg>
 </div>
 <div class="words">
 <h1 class="name">Sage</h1>
-<p class="tagline">Warm beige by day, deep navy by night, one sage accent.</p>
+<p class="tagline">Glass chrome over a clay canvas, one sage accent.</p>
 </div>
 </div>
 </body>
