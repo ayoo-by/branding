@@ -5,7 +5,8 @@ Liquid Glass, Sage's material for chrome that floats over content: a translucent
 ## Usage
 
 - The navbar (regular), the toast (deep) and the hero stages (clear). Nothing else is glass.
-- Only over something: the shape field on the home page, the faint shapes and scrolling content on inner pages. Over flat `surface` alone it reads as a pale box.
+- Only over something: the mesh gradient on the home page and quickna.me, the faint shapes and scrolling content on inner pages. Over flat `surface` alone it reads as a pale box.
+- The clear hero stages take the lens from `branding/js/backdrop.js`: their glass moves to a clipped `.lens` layer with a drawn rim, and in Chromium bends the mesh along the edges (see Hero).
 - Anything placed on glass (nav links, the nav theme switch, hero social chips) takes `glass-overlay`, or `glass-overlay-strong` when hovered or pressed. Never glass on glass.
 - Tint one control per glass surface at most: the hero theme switch, in `primary`.
 

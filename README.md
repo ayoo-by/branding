@@ -9,12 +9,13 @@ values from here and never restate them.
 | Path | What |
 | --- | --- |
 | `DESIGN.md` | Sage: intent, usage rules and anti-patterns. Values are named by token. |
-| `tokens/tokens.json` | Every design token (M3 colour roles in light and dark, type styles, the M3 Expressive corner scale, neumorphic and glass shadows, glass values, state layers, spacing), with a usage note on each. |
+| `tokens/tokens.json` | Every design token (M3 colour roles and the mesh gradient colours in light and dark, type styles, the M3 Expressive corner scale, neumorphic and glass shadows, glass values, state layers, spacing), with a usage note on each. |
 | `tokens/motion.json` | The M3 Expressive springs as CSS `linear()` curves, plus the ambient curve. |
 | `tokens/tokens.css` | Built from both. Custom properties plus the font faces; import it, don't edit it. |
 | `fonts/` | Variable Fraunces and Inter (latin, latin-ext), SIL Open Font Licence. |
 | `icons/` | The 20 Lucide icons Sage uses, stroke 1.8, ISC licence. |
-| `shapes/` | Eight Material 3 Expressive shapes for the backdrop, Apache-2.0. |
+| `shapes/` | Eight Material 3 Expressive shapes for the inner pages' backdrop, Apache-2.0. |
+| `js/` | `backdrop.js`, the mesh gradient and glass lens behind the home page and quickna.me, and `stripe-gradient.js`, the WebGL gradient it drives (third-party, no licence stated). |
 | `eagle-*.svg`, `png/` | The brand mark. |
 | `favicons/` | Favicon set for sites. |
 | `design-system/` | Component guidelines and previews for the Design System artifact. |
@@ -65,9 +66,29 @@ ayoo.by does this through its `branding` submodule and Hugo mounts:
 [[module.mounts]]
   source = 'branding/shapes'
   target = 'assets/sage/shapes'
+[[module.mounts]]
+  source = 'branding/js'
+  target = 'assets/sage/js'
 ```
 
-quickna.me imports the same files as Worker modules from its own `branding` submodule.
+quickna.me imports the same files as Worker modules from its own `branding` submodule,
+and serves the two scripts at `/qnmesh` and `/qnglass`.
+
+## Use the backdrop
+
+Give the page a `<canvas data-sage-mesh>` whose CSS sets `--gradient-color-1` to `4`
+from `--mesh-1` to `4` (and paints a static gradient of them as the fallback), and mark
+each clear glass stage `data-sage-lens` (with an optional `data-sage-cutout` child for
+a cut-out corner). Then:
+
+```js
+import { Gradient } from "./stripe-gradient.js";
+import { mesh, lens } from "./backdrop.js";
+mesh(Gradient);
+lens();
+```
+
+The page styles the `.lens` layer and its `.lens__rim` path; DESIGN.md has the recipe.
 
 Bump the submodule to pick up a change: `git submodule update --remote branding`.
 
@@ -127,4 +148,5 @@ from its site root through the `branding` submodule, and its `<head>` links live
 The brand mark, wordmark and other Ayooby brand assets are not openly licensed: see
 `LICENCE.md`. Its "Third-party components" section carves out `fonts/` (SIL Open
 Font License 1.1, `fonts/OFL-*.txt`), `icons/` (ISC, `icons/LICENSE`) and `shapes/`
-(Apache-2.0, `shapes/LICENSE`), which keep their own licences.
+(Apache-2.0, `shapes/LICENSE`), which keep their own licences, and
+`js/stripe-gradient.js`, which states none.

@@ -1,6 +1,6 @@
 # Design System: Sage
 
-Sage is the design language of Ayooby and ayoo.by: warm beige-white by day, deep navy by night, with one sage-green accent carried across both. Version 2 builds it from three materials, each with one job. **Liquid Glass** is the chrome that floats over content: the navbar, the theme switch, the hero stages and the toast. **Neumorphic surfaces** are the content on the canvas: cards, buttons, the pager, pills and the quickna.me form, extruded from the page and pressed back into it. **Material 3 Expressive** sets the colour roles, the corner scale, the shape morphs on press and selection, and the spring motion. Display type is an editorial serif, shadows are tinted to the canvas, and drifting Material shapes give the glass something to bend. It is hand-built, framework-free and fully usable without JavaScript.
+Sage is the design language of Ayooby and ayoo.by: warm beige-white by day, deep navy by night, with one sage-green accent carried across both. Version 2 builds it from three materials, each with one job. **Liquid Glass** is the chrome that floats over content: the navbar, the theme switch, the hero stages and the toast. **Neumorphic surfaces** are the content on the canvas: cards, buttons, the pager, pills and the quickna.me form, extruded from the page and pressed back into it. **Material 3 Expressive** sets the colour roles, the corner scale, the shape morphs on press and selection, and the spring motion. Display type is an editorial serif, shadows are tinted to the canvas, and an animated mesh gradient behind the home page gives the clear glass something to bend. It is hand-built, framework-free and fully usable without JavaScript.
 
 These are the usage rules for designers and agents. Every token lives in `tokens/tokens.json` (and the springs in `tokens/motion.json`), so the rules name tokens (`primary`, `surface-container-high`, `neu-raised`, `corner-medium`) instead of repeating what they hold. Where this document and the Sage theme code disagree, the theme code wins and this document gets fixed.
 
@@ -8,15 +8,15 @@ These are the usage rules for designers and agents. Every token lives in `tokens
 
 ## 1. Visual Theme & Atmosphere
 
-Sage feels like **a ceramics studio seen through a window**: the canvas is a matte glaze you could press a thumb into, the controls that float above it are panes of clear glass, and behind the glass, soft sage shapes drift past. Nothing shouts. Hierarchy comes from a confident editorial serif, one desaturated green and generous negative space, never from neon or size alone.
+Sage feels like **a ceramics studio seen through a window**: the canvas is a matte glaze you could press a thumb into, the controls that float above it are panes of clear glass, and behind the glass, soft sage light flows past. Nothing shouts. Hierarchy comes from a confident editorial serif, one desaturated green and generous negative space, never from neon or size alone.
 
 The three materials never mix on one surface. Glass floats; it never sits on the canvas alone and never on other glass. Neumorphic surfaces sit on the canvas; they never sit on glass, except inside an opaque tray that is canvas itself. Material 3 Expressive is not a surface at all: it is how every surface is coloured, shaped and moved.
 
 The same identity holds in the dark: the beige canvas becomes a **deep navy**, the sage accent stays (lifted to tone 80 so it still reads), glass becomes a navy film, and neumorphism lights from a faint navy highlight. It reads as the same room with the lights down, not a different design.
 
 - **Density: 3-4 (Gallery-airy to Daily-app balanced).** Large breathing room, one idea per zone, generous section padding. Content-dense pages (prose, card grids) tighten up but never crowd.
-- **Variance: 4-5 (Composed, lightly asymmetric).** The home hero is two stacked glass stages over one shared shape field, each with a **centred** name and one asymmetric counterweight: a faux-cutout corner block carved into its bottom-right. Inner pages are calm: posts, pages and the 404 are centred, list heads sit left above their grid. This is intentional symmetry, not a default; do not force off-axis splits onto it.
-- **Motion: 6 (Springy, perpetual, restrained).** M3 Expressive springs for everything that moves on interaction (a slight overshoot, then a settle); one gentle curve for the always-on shape drift; press and selection morph the corners. Movement is `transform`, `translate`, `opacity` and `border-radius` (the split hero's `flex-grow` is the one layout exception), always with a full reduced-motion fallback.
+- **Variance: 4-5 (Composed, lightly asymmetric).** The home hero is two stacked glass stages floating over a mesh gradient that fills the page, each with a **centred** name and one asymmetric counterweight: a corner cut out of its bottom-right. Inner pages are calm: posts, pages and the 404 are centred, list heads sit left above their grid. This is intentional symmetry, not a default; do not force off-axis splits onto it.
+- **Motion: 6 (Springy, perpetual, restrained).** M3 Expressive springs for everything that moves on interaction (a slight overshoot, then a settle); the mesh gradient's own slow flow behind the home page, and one gentle curve for the inner pages' shape drift; press and selection morph the corners. Movement is `transform`, `translate`, `opacity` and `border-radius` (the split hero's `flex-grow` is the one layout exception), always with a full reduced-motion fallback.
 
 ---
 
@@ -27,8 +27,8 @@ One palette, two complete themes, written as **Material 3 colour roles**. Light 
 **Sage is the only accent hue.** Every accent role (`primary`, `secondary`, `tertiary` and their containers) is generated from one HCT hue, 132.5, at different chroma: `primary` at 26, `secondary` at 12 and `tertiary` at 32. Tertiary stays in the sage hue on purpose, so the full M3 role set exists without a second accent. The neutrals are Sage's own: the light surfaces step from the beige (HCT hue 115.5, chroma 4.2) and the dark ones from the navy (hue 262.2, chroma 13.1). The one exception to all of this is One Dark syntax highlighting inside code blocks. Set every colour from a token, never a hard-coded copy of its value.
 
 ### Surfaces
-- `surface`: the page canvas and the `theme-color` meta (`#f3f0e7` light, `#0f1622` dark). The ground every neumorphic surface is extruded from, and the fill of whatever must read as cut out of the glass: hero corners, their masks, the split hero's band and seam.
-- `surface-container` to `surface-container-highest`: the M3 container ladder, stepped from the canvas. `surface-container` fills the shape field behind the hero; `surface-container-high` sits under inline code and the faint shapes on inner pages; `surface-container-highest` is one of the hero shapes. `surface-container-low` is the opaque stand-in for glass under Reduce Transparency.
+- `surface`: the page canvas and the `theme-color` meta (`#f3f0e7` light, `#0f1622` dark). The ground every neumorphic surface is extruded from.
+- `surface-container` to `surface-container-highest`: the M3 container ladder, stepped from the canvas. `surface-container-high` sits under inline code and the faint shapes on inner pages. `surface-container-low` is the opaque stand-in for glass under Reduce Transparency.
 - `surface-dim`, `surface-bright`, `surface-container-lowest` and the three `inverse-*` roles complete the M3 set. The sites do not use them.
 
 ### Text and edges
@@ -39,11 +39,11 @@ One palette, two complete themes, written as **Material 3 colour roles**. Light 
 
 ### Accent roles
 - `primary`: **the brand accent**. Section and article headings, the eyebrow, the hero first names, the nav brand's first word, links, the card foot, the backlink, the hero theme switch and Labs pill fill, filled buttons. Carries `on-primary` on a fill.
-- `primary-container`: text selection (with `on-primary-container`) and the strongest hero shape.
+- `primary-container`: text selection (with `on-primary-container`).
 - `secondary`: the keyboard focus ring.
 - `secondary-container`: tags, the active navbar item and the selected nav theme option, so taxonomy and navigation read as one family. Always carries `on-secondary-container`.
 - `tertiary`: prose list markers and the blockquote rule.
-- `tertiary-container`: the hero corner circle on hover, the one vivid moment on a page, and one hero shape. Carries `on-tertiary-container`.
+- `tertiary-container`: the hero corner circle on hover, the one vivid moment on a page. Carries `on-tertiary-container`.
 
 ### Materials, state and code
 - `glass-fill`, `glass-fill-deep`, `glass-fill-clear`: the Liquid Glass fills for the navbar, the toast and the hero stages. Dark glass is the navy canvas at 62 to 78%, not Apple's grey, so night stays Sage's.
@@ -51,6 +51,7 @@ One palette, two complete themes, written as **Material 3 colour roles**. Light 
 - `glass-overlay`, `glass-overlay-strong`: fills for anything placed on glass (nav links on hover, the nav theme switch track, hero social chips), so it reads as part of the material and never as a second glass layer.
 - `neu-highlight`, `neu-shade`: the neumorphic light source (upper left) and shade (lower right), both from the canvas's own hue. The `neu-*` shadows restate them literally.
 - `state-hover`, `state-focus`, `state-pressed`: M3 state layer opacities (8%, 10%, 10%), drawn in each control's own content colour.
+- `mesh-1` to `mesh-4`: the four colours of the mesh gradient behind the home page and quickna.me, read by the library as `--gradient-color-1` to `4`. By day three sages and two beiges flow over each other (the deepest, `mesh-3`, is tertiary tone 70); by night two navies, the canvas and one sage inflection. They only ever fill that canvas, never text or controls.
 - `code-bg`, `code-ink`: code blocks in both themes (One Dark; Hugo style `onedark`). The one dark island in light mode.
 
 ### Contrast
@@ -64,8 +65,9 @@ WCAG 2 ratios. Every text pair passes 4.5:1 in both themes: `on-surface` is at l
 | Selected hero theme option on the switch | 1.63:1 | 1.39:1 | As above; the selected icon is full `on-primary` against 74% for the rest. |
 | `secondary-container` tag fill on `surface` | 1.19:1 | 1.94:1 | The fill is a backing; the tag's text carries it at 6.9:1 and 7.2:1. |
 | `outline-variant` on `surface` | 1.41:1 | 1.80:1 | Decorative hairlines only. |
+| `primary` on clear glass over `mesh-3` | 3.61:1 | 9.30:1 | Only the hero names use `primary` on the stages, and they are large text, which needs 3:1. |
 
-When building something new, keep text on the roles above and give any control that relies on its edge an `outline`.
+Text over the moving mesh is checked against its darkest colour, `mesh-3`, where `on-surface-variant` falls to 3.6:1 through clear glass and 3.0:1 in the corner cut-out (light). So small text on the stages and in the cut-out is `on-surface` (at least 5.5:1), and `on-surface-variant` or `primary` appear there only at large sizes. When building something new, keep text on the roles above and give any control that relies on its edge an `outline`.
 
 ---
 
@@ -91,13 +93,14 @@ A two-family system: an **editorial display serif** for presence, a **neutral gr
 ### Three Materials (learn these first)
 Every surface is one of three recipes. Reuse them; don't reinvent one per component.
 
-**Liquid Glass** (`.glass`, for chrome that floats). Fill `glass-fill`; `backdrop-filter: blur(glass-blur) saturate(glass-saturate) contrast(glass-range)` with its `-webkit-` twin, **always**; then one `box-shadow` stack: `glass-shadow`, an inset 1px `glass-rim` and an inset 1px top line in `glass-highlight`. Variants: `.glass--deep` (`glass-fill-deep`, `glass-blur-deep`, `glass-shadow-deep`) for the toast; `.glass--clear` (`glass-fill-clear`, `glass-blur-clear`, `glass-saturate-clear`) for the hero stages, which float over the shape field and carry large bold names.
-- Glass needs something behind it: the shape field on the home page, the faint shapes and scrolling content on inner pages. Over flat `surface` alone it reads as a pale box.
+**Liquid Glass** (`.glass`, for chrome that floats). Fill `glass-fill`; `backdrop-filter: blur(glass-blur) saturate(glass-saturate) contrast(glass-range)` with its `-webkit-` twin, **always**; then one `box-shadow` stack: `glass-shadow`, an inset 1px `glass-rim` and an inset 1px top line in `glass-highlight`. Variants: `.glass--deep` (`glass-fill-deep`, `glass-blur-deep`, `glass-shadow-deep`) for the toast; `.glass--clear` (`glass-fill-clear`, `glass-blur-clear`, `glass-saturate-clear`) for the hero stages, which float over the mesh gradient and carry large bold names.
+- Glass needs something behind it: the mesh gradient on the home page and quickna.me, the faint shapes and scrolling content on inner pages. Over flat `surface` alone it reads as a pale box.
+- **The lens** (`js/backdrop.js`, for the clear hero stages). Mark a stage `data-sage-lens` and its glass moves to a `.lens` layer clipped to the stage's outline, with the 1px `glass-rim` drawn as an SVG stroke along every edge. A child marked `data-sage-cutout` (the hero corner) is cut out of that outline at the bottom-right, with its own corner radius on all three curves, so it sits on the mesh, not on the glass. In Chromium the layer's backdrop also runs through an SVG displacement map, taken from the outline itself, that bends whatever passes under a band about 40px wide along every edge, the way a thick pane does; Safari and Firefox cannot filter a backdrop with SVG and keep the plain blur. The stage gets `.has-lens` and hands its own glass to the layer; without the script it keeps the plain clear glass and the corner sits on it.
 - **Never glass on glass.** Anything placed on glass (nav links, the nav theme switch, the hero social chips) uses `glass-overlay`, and `glass-overlay-strong` when hovered or pressed.
 - Tint at most one control per glass surface: the hero theme switch (and, on the second stage, the Labs pill) is `primary` glass with `on-primary` icons.
 
 **Neumorphic** (`.neu`, for content on the canvas). Fill `surface`, no border, `corner-large-increased`, `box-shadow: neu-raised`. The surface is the canvas, lit from the upper left: it reads as pressed out of the page. Raised (`neu-raised`, `neu-raised-lg`) is for things you press; inset (`neu-inset`, `neu-inset-sm`, `.neu--inset`) is for things you type into or read from, and for a raised surface while it is held. Under the pointer a raised surface extrudes further (`neu-raised-xl`) instead of floating.
-- Neumorphism only works on its own colour. It never sits on glass, except inside an opaque tray that is `surface` itself (the quickna.me form).
+- Neumorphism only works on its own colour. It never sits on glass, except inside an opaque tray that is `surface` itself (the quickna.me form). The hero corner circle sits in the cut-out, on the mesh, which is the home page's canvas.
 
 **Material 3 Expressive** (how everything is coloured, shaped and moved): the colour roles (section 2), the corner scale (below), state layers in each control's content colour (`state-hover`, `state-pressed`), press and selection morphs, and springs (section 6).
 
@@ -168,15 +171,15 @@ Every surface is one of three recipes. Reuse them; don't reinvent one per compon
 - **Container:** `.wrap` caps at `maxw`, centred, `padding-inline: clamp(1.1rem, 4vw, 2.5rem)`.
 - **Section rhythm:** `padding-block: clamp(3.5rem, 8vw, 6.5rem)`; section heads (`60ch`) sit `2.75rem` above their content.
 - **Grid over flex maths:** card grids are `repeat(auto-fill, minmax(min(100%, 18rem), 1fr))`, `gap: 1.75rem`, collapsing to one column by themselves. **No `calc()` percentage hacks, no fixed "3 equal columns."** Two cards sit left-aligned, not stretched. The blog shows 9 cards a page; pagination appears only past that.
-- **Hero composition (signature): the split two-stage hero.** The home page is one `.hero--split` on a `surface` band. One shape field sits behind both stages, inside the band, filled `surface-container` and rounded to the stage radius. Over it, two clear glass stages at `corner-extra-extra-large` stack one above the other:
+- **Hero composition (signature): the split two-stage hero.** The home page is one `.hero--split`. The mesh gradient fills the whole viewport behind it, and two clear glass stages at `corner-extra-extra-large` float over it, one above the other, with a gap between them:
   - **Diab Neiroukh** (personal): the theme switch, the name linking to About, the social row, and a "Field notes" corner to the blog. **Ayooby** (company): the Labs pill, email and GitHub chips, and a "Products and services" corner; its name and corner show the "Coming soon" toast for now.
-  - Between them a `surface` seam carries four concave fills, so the inner corners stay rounded while the shapes read as one field. One shape straddles the seam on purpose, tying the stages together.
-  - Each corner block is `surface` with two concave SVG masks, so it reads as cut out of the glass: a neumorphic circle with arrow-up-right, a `corner-title` and an `on-surface-variant` subtitle. On hover the circle morphs to a `corner-large` square in `tertiary-container`, tilting 8 degrees. It is the stage's counterweight; keep the names centred.
+  - Each corner is cut out of its stage's glass by the lens, so it sits on the mesh: a neumorphic circle with arrow-up-right, a `corner-title` and an `on-surface` subtitle. On hover the circle morphs to a `corner-large` square in `tertiary-container`, tilting 8 degrees. It is the stage's counterweight; keep the names centred.
   - Hover a stage with a pointer, or tap its background on touch, and it expands to about 60/40 on the default spatial spring. A second tap collapses it; taps on links and buttons are left alone.
-- **The shape field:** six Material 3 Expressive shapes (`shapes/`: cookie-9, clover-4, pill, sunny, soft-burst, gem) in `primary-container`, `secondary-container`, `tertiary-container` and `surface-container-highest`, placed in percent of the field and rearranged for tall, narrow screens. Inner pages carry a faint pair (`surface-container-high` and `secondary-container`) at the top, masked out towards the content, behind the navbar and the page head. quickna.me uses the hero field behind its single stage.
+- **The mesh gradient:** one fixed, full-viewport `<canvas data-sage-mesh>` behind the stages, drawn by `js/stripe-gradient.js` (Stripe's WebGL gradient) in `mesh-1` to `mesh-4` and started by `js/backdrop.js`, which rebuilds it when the theme changes. Its CSS paints a static diagonal gradient of the same four colours, which is what shows without script, without WebGL and under reduced motion. quickna.me uses the same canvas behind its single stage.
+- **Inner pages** carry a faint pair of Material 3 Expressive shapes (`surface-container-high` and `secondary-container`) at the top, masked out towards the content, behind the navbar and the page head.
 - **No-scroll home:** `body.is-home` is `height: 100dvh; overflow: hidden`, a flex column the hero fills. The landing page never scrolls; inner pages scroll under the sticky nav.
 - **Full height uses `100dvh`.** **Never `h-screen` or `100vh`** (the iOS Safari toolbar jump).
-- **No overlapping content.** Every element owns a clean zone; only the decorative shapes and the glass's own light sit behind content, never text over text or text over image.
+- **No overlapping content.** Every element owns a clean zone; only the mesh, the decorative shapes and the glass's own light sit behind content, never text over text or text over image.
 - **Responsive collapse:** at 760px and below the nav compacts. From 640px up the corner's cut radius grows from 2rem to 3rem. At 620px and below the stage radius and the corner's cut radius drop to 1.75rem and the corner's text hides, leaving the circle. Multi-column becomes single column. No horizontal scroll, ever.
 
 ---
@@ -188,14 +191,14 @@ Every surface is one of three recipes. Reuse them; don't reinvent one per compon
   - `spring-default-spatial` (476ms) for partial-screen motion: cards, the corner circle, the split hero's expand, the toast. `spring-default-effects` (231ms) for card shadows and title colour, the scroll edge.
   - `spring-slow-spatial` (656ms) for full-screen motion: entrances and scroll reveals. `spring-slow-effects` (327ms) for fades.
   - Always pair a curve with its own duration token (`transition: border-radius var(--spring-fast-spatial-duration) var(--spring-fast-spatial)`).
-- **Ambient loop:** the shape field drifts on `ease-ambient` (a sine curve, the one non-spring timing), each shape between 36s and 52s, `infinite alternate`, translating a few percent, rotating up to 60 degrees and scaling between 0.94 and 1.08. It never overshoots, because it loops.
+- **Ambient loops:** the mesh gradient flows continuously on its own WebGL noise. The inner pages' two shapes drift on `ease-ambient` (a sine curve, the one non-spring timing), 44s and 50s, `infinite alternate`, translating a few percent and turning up to 60 degrees. Neither overshoots, because both loop.
 - **Morphs:** pressed round controls take `corner-medium`; a selected theme option settles on `corner-medium`; a pressed card takes `corner-extra-large`; the hero corner circle becomes a `corner-large` square on hover. Radius changes ride the spatial spring of the component's size.
 - **Entrances:** `.enter` (`fade-up`, 22px, on the slow spatial spring) and `.enter--fade` (`fade-in`, slow effects spring), **staggered** by inline `--d` delays (the hero cascades from 0.08s to 0.5s). CSS only, on the home hero and the 404 page. These two are the only entrances.
 - **Scroll reveals:** `[data-reveal]` fades up 26px on the slow spatial spring once 8% is in view (IntersectionObserver, observed once; without it everything shows). Grid cards stagger by `--d: (index mod 3) × 0.06s`. Content is hidden only when `html` has the `js` class, which `theme-init.js` sets before first paint, so **pages are fully usable without JavaScript**. Reveals animate the separate `translate` property, leaving `transform` free, so a revealed card still lifts and presses.
 - **Micro-interactions:** card foot `translate(3px, -3px)`, corner arrow tilt, backlink `-3px`, corner chevron `2px`, hero social chips lift 2px. Glass does not move on hover; neumorphism extrudes instead of lifting.
-- **Performance discipline:** move things **only with `transform`, `translate`, `opacity` and `border-radius`**. Colour, background and shadow may cross-fade; never animate `top`, `left`, `width` or `height`. The one sanctioned layout animation is the split hero's `flex-grow`. Each shape gets its own GPU layer (`will-change: transform`).
-- **Reduced motion (non-negotiable):** under `prefers-reduced-motion: reduce` every animation and transition is cut to `0.01ms`, the shape field holds still in its resting arrangement, entrances and reveals show in their final state, press scales are dropped and smooth scrolling turns off. Ship this fallback every time.
-- **Reduce Transparency and Increase Contrast:** under `prefers-reduced-transparency: reduce` glass turns opaque `surface-container-low` with no backdrop filter, and the scroll edge becomes a solid band. Under `prefers-contrast: more` glass takes an `outline` rim and every neumorphic surface an `outline` edge.
+- **Performance discipline:** move things **only with `transform`, `translate`, `opacity` and `border-radius`**. Colour, background and shadow may cross-fade; never animate `top`, `left`, `width` or `height`. The one sanctioned layout animation is the split hero's `flex-grow`. Each shape gets its own GPU layer (`will-change: transform`). The lens redraws its displacement map only when a stage settles at a new size; while the stage springs, the old map stretches with it.
+- **Reduced motion (non-negotiable):** under `prefers-reduced-motion: reduce` every animation and transition is cut to `0.01ms`, the mesh never starts (its canvas shows the still gradient), the inner pages' shapes hold still, entrances and reveals show in their final state, press scales are dropped and smooth scrolling turns off. Ship this fallback every time.
+- **Reduce Transparency and Increase Contrast:** under `prefers-reduced-transparency: reduce` glass, the lens layer included, turns opaque `surface-container-low` with no backdrop filter, and the scroll edge becomes a solid band. Under `prefers-contrast: more` glass takes an `outline` rim and every neumorphic surface an `outline` edge.
 
 ---
 
@@ -221,7 +224,7 @@ Every surface is one of three recipes. Reuse them; don't reinvent one per compon
 - **Never hide content from readers without JavaScript.** Scope any hidden start state to `.js`, as `[data-reveal]` does.
 - **Never drop the dark theme or break accent parity.** Both themes are complete and the sage accent survives the switch. Resolve the theme before first paint: no flash.
 - **Never strip the `:focus-visible` ring**, the glass rim or its specular line.
-- **Don't break the hero composition.** Two stages over one shared shape field, each name centred, each with one faux-cutout corner as its counterweight. No off-centre names, no third stage, no call-to-action button.
+- **Don't break the hero composition.** Two stages floating over the mesh gradient, each name centred, each with one corner cut out as its counterweight. No off-centre names, no third stage, no call-to-action button.
 
 ---
 
@@ -243,7 +246,7 @@ The site speaks in the first person, plainly, in British English ("Colour theme"
 - **Icons** are 20 Lucide icons (ISC) on a 24px grid at `stroke-width` 1.8, round caps and joins, `stroke="currentColor"`, inlined by the theme's icon partial as `<svg class="ico" aria-hidden="true">`. Set `color`, never a fill; size them in `em` or `rem`.
 - The set: social (github, linkedin, twitter, telegram, instagram, mail, globe, rss); theme (sun, monitor, moon); navigation (arrow-up-right, arrow-left, arrow-right, chevron-right); meta (calendar, clock, sparkles, tag); Labs (flask).
 - Put the accessible name on the link or button, never the icon. No emoji as icons.
-- **Shapes** are eight Material 3 Expressive shapes (`shapes/`, Apache-2.0, generated from the AndroidX MaterialShapes definitions): clover-4, cookie-4, cookie-9, flower, gem, pill, soft-burst, sunny. Each is a 100 by 100 path in `currentColor`. They are decoration only: the shape field and the faint inner-page pair, coloured by role. Never give a shape a meaning, never put one behind body text at full strength, and never use one as an icon.
+- **Shapes** are eight Material 3 Expressive shapes (`shapes/`, Apache-2.0, generated from the AndroidX MaterialShapes definitions): clover-4, cookie-4, cookie-9, flower, gem, pill, soft-burst, sunny. Each is a 100 by 100 path in `currentColor`. They are decoration only: the faint inner-page pair, coloured by role. Never give a shape a meaning, never put one behind body text at full strength, and never use one as an icon.
 - **Brand mark:** a minimal monoline double-headed eagle after the Eagle of Saladin, with a faintly tinted heraldic shield body. Embed `eagle-mark.svg` inline and colour it with CSS (`primary` in both themes); the shield tint follows `currentColor`. `eagle-light.svg` and `eagle-dark.svg` are self-contained tiles; the vector is the source of truth for the PNGs. Below about 32px the feather and tail lines blur, but the heads and shield hold.
 - The marks are trademarks of Ayooby Ltd and not openly licensed (`LICENCE.md`): reproduce them unmodified, in their own colours, at natural proportions, with clear space. Do not recolour, redraw or animate them.
 
