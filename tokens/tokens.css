@@ -91,6 +91,10 @@
 	--glass-overlay-strong: rgba(46, 52, 42, 0.11);
 	--neu-highlight: #ffffff;
 	--neu-shade: #c9c6be;
+	--mesh-1: #b8ce9c;
+	--mesh-2: #eeebe2;
+	--mesh-3: #99b478;
+	--mesh-4: #f3f0e7;
 	--code-bg: #282c34;
 	--code-ink: #abb2bf;
 	--neu-raised: -5px -5px 12px #ffffff, 5px 5px 12px #c9c6be;
@@ -139,6 +143,10 @@
 	--glass-overlay-strong: rgba(255, 255, 255, 0.15);
 	--neu-highlight: #212835;
 	--neu-shade: #00040d;
+	--mesh-1: #131c2a;
+	--mesh-2: #0f1622;
+	--mesh-3: #1c2738;
+	--mesh-4: #374d1d;
 	--neu-raised: -5px -5px 12px #212835, 5px 5px 12px #00040d;
 	--neu-raised-lg: -9px -9px 22px #212835, 9px 9px 22px #00040d;
 	--neu-raised-xl: -13px -13px 30px #212835, 13px 13px 30px #00040d;

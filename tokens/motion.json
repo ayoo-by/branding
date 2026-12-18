@@ -64,7 +64,7 @@
 		{
 			"name": "ease-ambient",
 			"value": "cubic-bezier(0.37, 0, 0.63, 1)",
-			"usage": "The one non-spring curve: the perpetual drift of the shape field, which loops back and forth and must never overshoot."
+			"usage": "The one non-spring curve: the perpetual drift of the faint shapes on inner pages, which loops back and forth and must never overshoot."
 		}
 	]
 }
