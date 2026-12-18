@@ -46,6 +46,9 @@ Brand Assets, and nothing in this document restricts what their licences allow:
   Version 1.1 (`fonts/OFL-Fraunces.txt`, `fonts/OFL-Inter.txt`).
 - `icons/`: the icon set, based on Lucide (with portions from Feather), under
   the ISC License (`icons/LICENSE`).
+- `shapes/`: Material 3 Expressive shapes generated from the AndroidX
+  MaterialShapes definitions, under the Apache License, Version 2.0
+  (`shapes/LICENSE`).
 
 Those licences cover those files only and grant no rights in the Brand Assets.
 

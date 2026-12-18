@@ -8,8 +8,8 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
-import { loadTokens, type Tokens } from "./tokens.ts";
-import { valueFor, cssValue } from "./build.ts";
+import { loadMotion, loadTokens, type Family, type Tokens } from "./tokens.ts";
+import { valueFor, cssValue, sharedDeclarations } from "./build.ts";
 
 const root = join(import.meta.dir, "..");
 
@@ -35,7 +35,7 @@ function gitRef(dir: string): string | null {
 
 // The Design System page's own compiled layout (its format.md, "tokens.css as compiled"), so a
 // system synced from code publishes the same file the page would write on a save.
-function artifactCss(t: Tokens, title: string): string {
+function artifactCss(t: Tokens, title: string, motion: Family): string {
 	const themes = t.color.themes.map((x) => x.id);
 	const first = themes[0];
 	const out: string[] = [`/* ${title} — generated from tokens.json */`];
@@ -49,12 +49,9 @@ function artifactCss(t: Tokens, title: string): string {
 		}
 		out.push(`${i === 0 ? `:root, [data-theme="${theme}"]` : `[data-theme="${theme}"]`} {`, ...lines, "}");
 	});
-	const shared: string[] = [];
-	for (const family of ["spacing", "radius"] as const) {
-		for (const tok of t[family]?.tokens ?? []) shared.push(`  --${tok.name}: ${tok.value};`);
-	}
-	for (const [key, stack] of Object.entries(t.type.families)) shared.push(`  --font-${key}: ${stack};`);
-	out.push(":root {", ...shared, "}");
+	// The page compiles spacing, radius and the extra families itself; the motion springs have no family there,
+	// so this file carries them too, for the previews and for anyone loading tokens.css.
+	out.push(":root {", ...sharedDeclarations(t, motion).map((d) => `  ${d}`), "}");
 	for (const g of t.type.groups) {
 		for (const s of g.styles) {
 			const family = (s.family as string | undefined) ?? g.family;
@@ -82,6 +79,7 @@ if (import.meta.main) {
 	}
 
 	const tokens = loadTokens(join(root, "tokens", "tokens.json"));
+	const motion = loadMotion(join(root, "tokens", "motion.json"));
 	const brandingRef = gitRef(root);
 	const themeRef = gitRef(theme);
 	const project = join(out, "project");
@@ -95,13 +93,13 @@ if (import.meta.main) {
 			source: "github",
 			repo: "ayoo-by/branding",
 			...(brandingRef ? { ref: brandingRef } : {}),
-			paths: { tokens: ["tokens/tokens.json"], fonts: ["fonts/"], assets: ["eagle-*.svg", "png/", "favicons/", "icons/"], docs: ["DESIGN.md", "design-system/"] },
+			paths: { tokens: ["tokens/tokens.json", "tokens/motion.json"], fonts: ["fonts/"], assets: ["eagle-*.svg", "png/", "favicons/", "icons/", "shapes/"], docs: ["DESIGN.md", "design-system/"] },
 			theme: { repo: "ayoo-by/ayoo.by", path: "themes/sage", ...(themeRef ? { ref: themeRef } : {}) },
 			synced: new Date().toISOString().slice(0, 10),
 		},
 	};
 	writeFileSync(join(project, "tokens.json"), JSON.stringify(withMeta, null, 2) + "\n");
-	writeFileSync(join(project, "tokens.css"), artifactCss(tokens, tokens.name));
+	writeFileSync(join(project, "tokens.css"), artifactCss(tokens, tokens.name, motion));
 	cpSync(join(root, "fonts"), join(project, "fonts"), { recursive: true, filter: (p) => !p.endsWith(".txt") });
 
 	// The brand book is DESIGN.md without its H1 (the page shows the system's name), plus the sync note.
@@ -125,6 +123,7 @@ if (import.meta.main) {
 		Rasters: readdirSync(join(root, "png")).filter((f) => f.endsWith(".png")).sort().map((f) => ({ name: f, path: `png/${f}` })),
 		Favicons: readdirSync(join(root, "favicons")).filter((f) => /\.(svg|png)$/.test(f)).sort().map((f) => ({ name: f, path: `favicons/${f}` })),
 		Icons: readdirSync(join(root, "icons")).filter((f) => f.endsWith(".svg")).sort().map((f) => ({ name: f, path: `icons/${f}` })),
+		Shapes: readdirSync(join(root, "shapes")).filter((f) => f.endsWith(".svg")).sort().map((f) => ({ name: f, path: `shapes/${f}` })),
 	};
 	for (const group of Object.keys(uploads)) {
 		mkdirSync(join(project, "assets", group), { recursive: true });
