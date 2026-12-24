@@ -11,7 +11,7 @@ values from here and never restate them.
 | `tokens/tokens.json` | Every design token (M3 colour roles and the mesh gradient colours in light and dark, type styles, spacing, radii, sizes, glass values, springs), with a usage note on each. |
 | `tokens/motion.json` | The same springs as CSS `linear()` curves, for everything the glass script does not draw. |
 | `tokens/tokens.css` | Built from both. Custom properties plus the font faces; import it, don't edit it. |
-| `css/sage.css` | The components both sites share: focus, press, glass, theme switch, button, the name on the mesh. |
+| `css/sage.css` | The components both sites share: focus, press, glass, theme switch, button, field, the name on the mesh. |
 | `fonts/` | Variable Fraunces and Inter (latin, latin-ext), SIL Open Font Licence. |
 | `icons/` | The 20 Lucide icons Sage uses, stroke 1.8, ISC licence. |
 | `shapes/` | Eight Material 3 Expressive shapes for covers and artwork, Apache-2.0. |
@@ -72,7 +72,7 @@ ayoo.by does this through its `branding` submodule and Hugo mounts:
 ```
 
 quickna.me imports the same files as Worker modules from its own `branding` submodule,
-and serves the two scripts at `/qnmesh` and `/qnmaterial`.
+and serves the two scripts at `/qnmesh` and `/qnlens`.
 
 ## Use the glass
 

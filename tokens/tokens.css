@@ -88,7 +88,7 @@
 	--mesh-4: #f3f0e7;
 	--code-bg: #282c34;
 	--code-ink: #abb2bf;
-	--glass-rim: inset 1px 1px 1px rgba(255, 255, 255, 0.55), inset -1px -1px 1px rgba(255, 255, 255, 0.35);
+	--glass-rim: inset 1px 1px 1px rgba(255, 255, 255, 0.65), inset -1px -1px 1px rgba(255, 255, 255, 0.4), inset 0 0 10px rgba(36, 53, 17, 0.2);
 }
 
 :root[data-theme="dark"] {
@@ -131,9 +131,7 @@
 	--space-pieces: 8px;
 	--space-seam: 4px;
 	--space-cells: 2px;
-	--space-toolbar-padding: 4px;
 	--radius-full: 9999px;
-	--radius-inner: 6px;
 	--radius-pressed-40: 12px;
 	--radius-pressed-56: 16px;
 	--radius-list-outer: 24px;
@@ -144,24 +142,24 @@
 	--corner-large-increased: 20px;
 	--size-button-s: 40px;
 	--size-button-m: 56px;
-	--size-toolbar-bar: 64px;
-	--size-toolbar-item: 56px;
 	--glass-tint-alpha: 0.75;
 	--glass-tint-alpha-text: 0.85;
+	--glass-tint-alpha-clear: 0.4;
 	--glass-blur: 2px;
-	--glass-bevel-40: 8px;
-	--glass-bevel-56: 12px;
-	--glass-extrusion-40: 3px;
-	--glass-extrusion-56: 4px;
-	--glass-strength: 100;
+	--glass-bevel-40: 20px;
+	--glass-bevel-56: 28px;
+	--glass-extrusion-40: 12px;
+	--glass-extrusion-56: 16px;
+	--glass-strength: 120;
 	--glass-aberration: 32;
 	--glass-merge-travel: 60px;
 	--glass-light-angle: 45;
-	--glass-rim-strength: 1;
-	--glass-rim-floor: 0.15;
+	--glass-rim-strength: 1.2;
+	--glass-rim-floor: 0.12;
 	--glass-rim-sharpness: 4;
-	--glass-fresnel-power: 1;
+	--glass-fresnel-power: 2;
 	--glass-ior: 1.5;
+	--glass-absorption: 0.7;
 	--glass-density: 3;
 	--spring-press: 0.8 200;
 	--spring-squish: 0.6 800;

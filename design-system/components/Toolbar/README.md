@@ -1,6 +1,6 @@
 # Toolbar
 
-The site's navigation: one glass bar with Home, Blog, About and Products, fixed bottom centre on every page of ayoo.by.
+The site's navigation: four connected glass buttons, Home, Blog, About and Products, fixed bottom centre on every page of ayoo.by.
 
 ## Usage
 
@@ -10,28 +10,27 @@ The site's navigation: one glass bar with Home, Blog, About and Products, fixed 
 ## Markup
 
 ```html
-<nav class="toolbar" aria-label="Primary" data-glass>
-  <div class="toolbar__bar" id="toolbar-bar" data-piece>
-    <a class="toolbar__item press" href="/">Home</a>
-    <a class="toolbar__item press" href="/blog/" aria-current="page">Blog</a>
-    <a class="toolbar__item press" href="/about/">About</a>
-    <button class="toolbar__item press" type="button" data-coming-soon>Products</button>
-  </div>
-  <div class="toast" data-piece data-from="toolbar-bar" role="status">Coming soon</div>
+<nav class="toolbar" aria-label="Primary" data-glass data-connected>
+  <a class="toolbar__item" data-piece href="/">Home</a>
+  <a class="toolbar__item" data-piece href="/blog/" aria-current="page">Blog</a>
+  <a class="toolbar__item" data-piece href="/about/">About</a>
+  <button class="toolbar__item" id="products" type="button" data-piece data-coming-soon>Products</button>
+  <div class="toast" data-piece data-from="products" role="status">Coming soon</div>
 </nav>
 ```
 
 ## Tokens
 
-- Bar: `size-toolbar-bar`, `space-toolbar-padding`, `glass-tint-alpha-text`, `space-screen` from the bottom edge.
-- Items: `size-toolbar-item`, `button`; the current one is solid `primary` in `button-emphasized`.
+- `size-button-m` tall, `space-seam` apart, `space-screen` from the bottom edge, `button` labels.
+- Tint `primary-container` at `glass-tint-alpha-clear` on the home page's mesh, `glass-tint-alpha-text` over a page.
+- The current one: tint `primary` at `glass-tint-alpha-text`, `button-emphasized`.
 
 ## Behaviour
 
-- A pressed item squares off without growing, because the bar around it has no room to give.
+- A pressed item squares off and grows, and its neighbours give way, so the row keeps its width.
 
 ## Do and Don't
 
-- Do stop at four short words: the bar has to fit a 320px screen.
-- Don't make an item glass: it is a fill on the bar.
-- Don't put another button beside the bar.
+- Do stop at four short words: they have to fit a 320px screen.
+- Don't put a bar behind the items: glass never sits on glass.
+- Don't put another button beside them.

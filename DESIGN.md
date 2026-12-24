@@ -1,6 +1,6 @@
 # Design System: Sage
 
-Sage is the design language of Ayooby, ayoo.by and quickna.me: warm beige by day, deep navy by night, with one sage-green accent carried across both. Version 3 has two layers. **The page** is flat and solid: beige or navy canvas, editorial serif names, tonal rows. **The controls float over it as Material Glass**: small tinted lenses that bend what passes behind them, square off under a press, and pour out of one another when something opens. Behind the home page and quickna.me an animated mesh gradient fills the screen and gives the glass something to bend. It is hand-built and framework-free, and ayoo.by reads and navigates without JavaScript.
+Sage is the design language of Ayooby, ayoo.by and quickna.me: warm beige by day, deep navy by night, with one sage-green accent carried across both. Version 3 has two layers. **The page** is flat and solid: beige or navy canvas, editorial serif names, tonal rows. **The controls float over it as Material Glass**: small, clear, tinted lenses that bend what passes behind them, square off under a press, and pour out of one another when something opens. Behind the home page and quickna.me an animated mesh gradient fills the screen and gives the glass something to bend. It is hand-built and framework-free, and ayoo.by reads and navigates without JavaScript.
 
 These are the usage rules for designers and agents. Every token lives in `tokens/tokens.json` (and the CSS springs in `tokens/motion.json`), so the rules name tokens (`primary`, `glass-tint-alpha`, `radius-pressed-56`) instead of repeating what they hold. Where this document and the code disagree, the code wins and this document gets fixed.
 
@@ -27,20 +27,20 @@ One palette, two complete themes, written as **Material 3 colour roles**. Light 
 **Sage is the only accent hue.** Every accent role is generated from one HCT hue, 132.5, at different chroma. The neutrals are Sage's own: beige in light, navy in dark. The one exception is One Dark syntax highlighting inside code blocks. Set every colour from a token, never a copy of its value.
 
 ### Surfaces
-- `surface`: the canvas, the `theme-color` meta, and the fill of quickna.me's fields.
+- `surface`: the canvas, the `theme-color` meta, and the tint of quickna.me's glass fields.
 - `surface-container`: content on the canvas: list rows and pager blocks.
 - `surface-container-high`: inline code.
 - The other container steps, `surface-dim`, `surface-bright` and the `inverse-*` roles complete the M3 set. The sites do not use them.
 
 ### Text and edges
 - `on-surface`: primary text, headings that are not accent, all small text on the mesh, and the focus ring. Off-black in light, **never pure `#000`**.
-- `on-surface-variant`: secondary text **on a solid surface**: leads, summaries, dates, placeholders. Never on the mesh.
+- `on-surface-variant`: secondary text **on a solid surface**: leads, summaries, dates. Never on the mesh, or on glass over it.
 - `outline`: boundaries that must hold 3:1: the edge of a field, and every control under Increase Contrast.
 - `outline-variant`: decorative hairlines only.
 
 ### Accent roles
 - `primary`: **the brand accent**. Page and article titles, the eyebrow, the first half of a name, links. As a fill it marks **the active piece**: the selected theme, the current toolbar item, a filled button. Carries `on-primary`.
-- `primary-container`: the tint of **every resting piece of glass**, and the fill of the solid buttons on a page. Text selection. Carries `on-primary-container`.
+- `primary-container`: the tint of **every resting piece of glass you can press**, and the fill of the solid buttons on a page. Text selection. Carries `on-primary-container`.
 - `secondary-container`: tags. Carries `on-secondary-container`.
 - `tertiary`: prose list markers and the blockquote rule.
 
@@ -49,7 +49,7 @@ One palette, two complete themes, written as **Material 3 colour roles**. Light 
 - `code-bg`, `code-ink`: code blocks in both themes (One Dark; Hugo style `onedark`).
 
 ### Contrast
-WCAG 2 ratios, measured. Glass is translucent, so it is measured over the worst thing that could pass behind it: pure black and pure white.
+WCAG 2 ratios, measured. Glass is translucent, so it is measured over the worst thing that could pass behind it: pure black and pure white over a page, the worst mesh colour over the mesh.
 
 | Pair | Light | Dark | Needs |
 | --- | --- | --- | --- |
@@ -57,13 +57,16 @@ WCAG 2 ratios, measured. Glass is translucent, so it is measured over the worst 
 | `on-surface` on `surface-container` | 10.2:1 | 13.6:1 | 4.5:1 |
 | `on-surface-variant` on `surface-container` | 5.5:1 | 9.0:1 | 4.5:1 |
 | `on-secondary-container` on `secondary-container` | 6.9:1 | 7.2:1 | 4.5:1 |
-| Icon on glass at `glass-tint-alpha`, worst case | 3.8:1 | 3.6:1 | 3:1 |
-| Label on glass at `glass-tint-alpha-text`, worst case | 4.8:1 | 4.7:1 | 4.5:1 |
+| Icon on glass over a page, `glass-tint-alpha` | 4.0:1 | 3.6:1 | 3:1 |
+| Label on glass over a page, or on a selected piece, `glass-tint-alpha-text` | 4.8:1 | 4.7:1 | 4.5:1 |
+| Label on glass over the mesh, `glass-tint-alpha-clear` | 5.2:1 | 7.2:1 | 4.5:1 |
+| Placeholder in a glass field over the mesh | 4.7:1 | 7.3:1 | 4.5:1 |
+| A selected piece against a resting one | 3.2:1 | 4.4:1 | 3:1 |
 | `on-surface` on the mesh, worst colour | 5.6:1 | 7.8:1 | 4.5:1 |
 | `primary` on the mesh, worst colour | 3.0:1 | 5.5:1 | 3:1 (large text only) |
 | `on-surface-variant` on the mesh, worst colour | 3.0:1 | not used | Do not use |
 
-So: **text on glass takes the higher alpha**, only the big names use `primary` on the mesh, and everything small on the mesh is `on-surface`. Two pairs sit under 3:1 by design. A row's fill against the canvas (`surface-container` on `surface`) only groups text that already passes, and a tag's fill only backs its label.
+So: **glass is only clear over the mesh**, text on glass over a page takes the higher alpha, only the big names use `primary` on the mesh, and everything small on the mesh is `on-surface`. Two pairs sit under 3:1 by design. A row's fill against the canvas (`surface-container` on `surface`) only groups text that already passes, and a tag's fill only backs its label.
 
 ---
 
@@ -89,21 +92,24 @@ A two-family system: an **editorial display serif** for presence, a **neutral gr
 The one material, drawn by `js/glass.js`. It is for **controls that float**, and nothing else.
 
 ### Where it goes
-- Glass sits in a layer fixed to the screen: the theme switch, the toolbar and what comes out of it, and the social buttons on the home page, which never scrolls.
-- **Never on content that scrolls.** A button inside a page is solid (`primary-container`), the same shape and the same press without the lens.
-- **Never glass on glass.** The current toolbar item is a solid `primary` pill inside the bar, not a second lens.
+- **Over the mesh:** the social buttons on the home page, and quickna.me's fields, button and result.
+- **Fixed to the screen, over a page:** the theme switch, the toolbar and what comes out of it.
+- **Never in a page's own content.** A button there has nothing behind it to bend, so it is solid `primary-container` with a painted edge (`glass-rim`): the same shape, the same press, no lens.
+- **Never glass on glass.** Every toolbar item is its own piece; there is no bar behind them.
 - Glass needs something behind it. Over the plain canvas it reads as a tinted lozenge, which is fine for a control at the edge of the screen; content passing under it is what brings it to life.
 
 ### How it looks
-- **Tint:** `primary-container` at rest, `primary` when active. `glass-tint-alpha` for a piece that holds an icon, `glass-tint-alpha-text` for one that holds words.
-- **Lens:** the edge curves in over `glass-bevel-40` or `-56` and stands `glass-extrusion-40` or `-56` tall, for pieces 40px and 56px high. That curve refracts what is behind it, with a little colour split (`glass-aberration`) and a slight blur (`glass-blur`).
+- **Tint:** `primary-container` for things to press, `primary` when active, `surface` for things to type in.
+- **How clear:** `glass-tint-alpha-clear` over the mesh, whose colours are known. Over a page anything can scroll behind, so an icon takes `glass-tint-alpha` and words take `glass-tint-alpha-text`. A selected piece always takes `glass-tint-alpha-text`. The CSS goes clear by itself on a page with a `data-sage-mesh` canvas.
+- **Lens:** the edge curves all the way in to the middle of a piece, like a droplet (`glass-bevel-40`, `-56`), and stands `glass-extrusion-40` or `-56` tall, for pieces 40px and 56px high. That curve refracts what is behind it, with a little colour split (`glass-aberration`) and a slight blur (`glass-blur`).
+- **Depth:** the tint deepens where the edge curves away (`glass-absorption`), as thick coloured glass does. It is what shows an edge on plain beige, where a white rim cannot.
 - **Rim:** a thin light from the upper left, mirrored at the lower right (`glass-light-angle`). There is no drop shadow, ever: the edge does that work.
 
 ### How it behaves
 - **Press:** the corners square off to `radius-pressed-40` or `-56`, the piece grows by `press-scale`, and the neighbours in its group give way so the row keeps its width. It never darkens and never ripples. A quick tap still shows, because a release waits for `press-release`.
-- **Selection:** the tint and the shape change together. In a connected group the selected button is a full pill between squarer neighbours.
+- **Selection:** the tint goes from `primary-container` to `primary`, at least 3:1 apart in lightness, so it shows without colour vision. A label also goes to weight 600.
 - **Merging:** pieces run together only while one is travelling (`glass-merge-travel`), and separate at rest.
-- **Hidden pieces bead out** of the piece that owns them and sink back in: the toast comes out of the toolbar. Their content appears last.
+- **Hidden pieces bead out** of the piece that owns them and sink back in: the toast comes out of Products. Their content appears last.
 
 ### Markup
 ```html
@@ -121,9 +127,9 @@ Without script or WebGL, and under Reduce Transparency, Increase Contrast or for
 
 ## 5. Shape
 
-- **Pills at rest** (`radius-full`): buttons, tags, glass, the current toolbar item.
-- **Squarer when pressed** (`radius-pressed-40`, `radius-pressed-56`). A change of state is a change of shape.
-- **Connected groups** share seams: `space-seam` apart, `radius-inner` at the seams, round at the two ends.
+- **Pills at rest** (`radius-full`): buttons, tags, fields, every piece of glass.
+- **Squarer when pressed** (`radius-pressed-40`, `radius-pressed-56`).
+- **Connected groups** sit `space-seam` apart and give way to each other's press.
 - **Lists are one block, split:** `radius-list-outer` on the outside corners, `radius-list-inner` between rows, `space-cells` of canvas showing through.
 - `corner-extra-small` inline code; `corner-medium` code blocks; `corner-large-increased` prose images.
 
@@ -132,22 +138,24 @@ Without script or WebGL, and under Reduce Transparency, Increase Contrast or for
 ## 6. Components
 
 ### Theme switch
-Three connected glass buttons (sun, monitor, moon) fixed top right on every page, 40px tall, in a group labelled "Colour theme" with `aria-pressed` tracked. The selected one takes `primary` and becomes a pill. The choice is stored in `localStorage`; System follows the OS live.
+Three connected glass buttons (sun, monitor, moon) fixed top right on every page, 40px tall, in a group labelled "Colour theme" with `aria-pressed` tracked. The selected one takes `primary`. The choice is stored in `localStorage`; System follows the OS live.
 
 ### Toolbar (ayoo.by)
-One glass bar (`size-toolbar-bar`), fixed bottom centre on every page. It holds Home, Blog, About and Products in the `button` style; the current one is a `primary` pill in `button-emphasized`. The bar takes the text alpha.
+Four connected glass buttons, fixed bottom centre on every page: Home, Blog, About and Products, `size-button-m` tall in the `button` style. The current one takes `primary` and `button-emphasized`.
 
-Products has no page yet, so it is a button that shows the toast. Four short words is the limit: the bar has to fit a 320px screen.
+Products has no page yet, so it is a button that shows the toast. Four short words is the limit: they have to fit a 320px screen.
 
 ### Toast
-A glass pill that beads out of the toolbar's bar, says one short thing ("Coming soon") and sinks back after 2.6s. `role="status"`; it takes no clicks, so no links or errors in it.
+A glass pill that beads out of Products, says one short thing ("Coming soon") and sinks back after 2.6s. `role="status"`; it takes no clicks, so no links or errors in it.
 
 ### Social buttons
-56px circles, `space-pieces` apart. **On the home page they are connected glass; on a page they are solid** `primary-container` with the same press. 40px on very narrow or very short screens.
+56px circles, `space-pieces` apart. **On the home page they are connected glass; on a page they are solid** `primary-container` with a painted edge and the same press. 40px on very narrow or very short screens.
 
 ### Buttons
 - **`.btn`:** `primary-container`, `size-button-s`. "Newer", "Older", "Back home", the tag index.
-- **`.btn--primary`:** `primary`, `size-button-m`, weight 600. One per page: quickna.me's "Shorten".
+- **`.btn--primary`:** `primary`, `size-button-m`, weight 600. One per page: quickna.me's "Shorten", which is glass because it sits on the mesh.
+
+In a page both carry `glass-rim`: light on the upper left and lower right, deeper colour just inside.
 
 ### Rows
 A list is `.rows`, one rounded block of `.row` links in `surface-container`: title, date and reading time, a summary, up to three tags. The whole row is one link; the tags in it are plain spans. A row is too wide to grow, so only its corners move under a press. The **pager** at the foot of a post is the same block split down the middle: "← Newer" and "Older →".
@@ -159,12 +167,12 @@ A list is `.rows`, one rounded block of `.row` links in `surface-container`: tit
 `44rem`, `on-surface`, `1.35rem` between blocks. Links are `primary`, underlined in `outline-variant` that deepens on hover. Blockquotes are Fraunces italic behind a 3px `tertiary` rule. Inline code is `primary` on `surface-container-high`; code blocks are flat `code-bg`.
 
 ### Form (quickna.me)
-Three solid fields stacked as one list: `surface` fill, `size-button-m` tall, a 1px `outline` edge (3:1 on its own), placeholders in `on-surface-variant`, and an `aria-label` that repeats the placeholder. The filled "Shorten" button sits below, then the result on a solid `surface` panel, never straight on the mesh.
+Three glass fields (`.field`), `space-pieces` apart: tinted `surface`, `size-button-m` tall, with a 1px `outline` hairline round the lens so the edge holds 3:1 where the mesh is as pale as the glass. Placeholders are `on-surface` at 80%, and an `aria-label` repeats each one. "Shorten" is the same glass in `primary`, and the result arrives on a glass panel below it (`radius-list-outer`). A field does not press; it shows focus.
 
 ### States
 - **Focus:** a 3px `on-surface` ring with `surface` either side of it, so it shows over the mesh, glass or a page. Never remove it.
 - **Hover:** `state-hover` of the content colour over the fill, on devices that hover.
-- **Pressed:** section 4. **Selected:** colour and shape together, never colour alone.
+- **Pressed:** section 4. **Selected:** 3:1 apart in lightness and a heavier label, never hue alone.
 - **Empty:** a calm lead line ("No posts yet, check back soon.").
 
 ---
@@ -195,10 +203,10 @@ Three solid fields stacked as one list: `surface` fill, `size-button-m` tall, a 
 - No emojis as UI furniture; no purple or blue "AI" neon; no gradient text; no custom cursors.
 - No generic placeholder names or fake round stats; no AI copywriting clichés ("Elevate", "Seamless", "Unleash"); no filler UI ("Scroll to explore").
 - **Never a second accent hue.** `tertiary` stays in the sage hue.
-- **Never glass on content that scrolls, or on other glass.** Never a glass panel holding text to read.
-- **Never a drop shadow, a glow or an embossed edge.** Depth is the lens and its rim.
+- **Never glass in a page's own content, or on other glass.** Never a glass panel holding more than a sentence or two.
+- **Never a drop shadow or an outer glow.** Depth is the lens and its rim, or `glass-rim` painted inside a button on the page.
 - **Never a ripple, and never darken a press.** It squares off and grows.
-- **Never let colour alone mark a state.** The shape changes too.
+- **Never let hue alone mark a state.** A press changes shape; a selection changes lightness by 3:1.
 - **Never lower a tint below its alpha token** to show more of the lens. The label stops being readable first.
 - **Never small text in `primary` or `on-surface-variant` on the mesh.**
 - **Never a raw tone where a role exists.**
@@ -237,10 +245,10 @@ This repository is the single source for Sage.
 - `tokens/tokens.json`: every token with its usage note. Edit tokens here and nowhere else.
 - `tokens/motion.json`: the springs as CSS curves. The Design System page has no motion family, so they live beside `tokens.json`.
 - `tokens/tokens.css`: built from both with `bun run build` (`bun run check` fails when it is stale).
-- `css/sage.css`: the components both sites share: focus, press, glass, theme switch, button, the name on the mesh.
+- `css/sage.css`: the components both sites share: focus, press, glass, theme switch, button, field, the name on the mesh.
 - `js/glass.js`: the mesh starter and the glass. Its shader, renderer and springs are ported from Material Glass (`js/LICENSE-glass.txt`). `js/stripe-gradient.js` is the mesh itself.
 - `fonts/`, `icons/`, `shapes/`: Fraunces and Inter (OFL), Lucide (ISC) and the M3 Expressive shapes (Apache-2.0).
 - `eagle-*.svg`, `png/` and `favicons/`: the brand mark and its exports.
 - `DESIGN.md`: this document, also published as the Design System's brand book.
 
-ayoo.by and quickna.me each carry this repository as their `branding` submodule. ayoo.by adds its own components in `themes/sage/assets/css/main.css`; quickna.me's form lives in its Worker.
+ayoo.by and quickna.me each carry this repository as their `branding` submodule. ayoo.by adds its own components in `themes/sage/assets/css/main.css`; quickna.me lays its form out in its Worker.

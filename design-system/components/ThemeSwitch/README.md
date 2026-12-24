@@ -16,12 +16,12 @@ The page's script sets `aria-pressed`, stores the choice in `localStorage` and f
 
 ## Tokens
 
-- `size-button-s` tall, 3rem wide, `space-seam` apart, `space-screen` from the corner. `radius-inner` at the seams.
+- `size-button-s` tall, 3rem wide, `space-seam` apart, `space-screen` from the corner. Every button is a pill.
 - Resting tint `primary-container`; selected `primary` with an `on-primary` icon.
 
 ## Behaviour
 
-- Selection changes colour and shape together, on `spring-checked`. A press moves the neighbours.
+- Selection moves the tint on `spring-checked`, 3:1 apart in lightness. A press moves the neighbours.
 
 ## Do and Don't
 

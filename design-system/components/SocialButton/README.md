@@ -1,6 +1,6 @@
 # SocialButton
 
-A round icon link to a profile or an email address: glass on the home page's mesh, solid inside a page that scrolls.
+A round icon link to a profile or an email address: glass on the home page's mesh, solid with a painted edge inside a page.
 
 ## Usage
 
@@ -22,9 +22,9 @@ A round icon link to a profile or an email address: glass on the home page's mes
 
 - `size-button-m` circles, `space-pieces` apart, `on-primary-container` icons at 1.5rem.
 - `size-button-s` below 22.4rem wide or 26rem tall.
-- Fill `primary-container`: a tint on glass, solid on a page. Pressed: `radius-pressed-56`.
+- Fill `primary-container`: a tint at `glass-tint-alpha-clear` on glass, solid with `glass-rim` on a page. Pressed: `radius-pressed-56`.
 
 ## Do and Don't
 
 - Do put the accessible name on the link, never the icon.
-- Don't use the glass version in content that scrolls.
+- Don't use the glass version in a page's own content.

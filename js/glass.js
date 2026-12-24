@@ -180,6 +180,7 @@ uniform float rimSharpness;
 uniform float rimStrength;
 uniform float rimFloor;
 uniform float ior;
+uniform float absorption;
 const float eps = 2.0;
 
 vec3 behind(vec2 point) {
@@ -249,8 +250,10 @@ void main() {
 	vec2 offset = refracted.xy * strength;
 	vec2 abOffset = refracted.xy * aberration;
 	vec3 seen = vec3(behind(point + offset + abOffset).r, behind(point + offset).g, behind(point + offset - abOffset).b);
-	vec3 tinted = mix(seen, tint.rgb, tint.a);
-	float fresnel = pow(1.0 - dot(n, viewDir), fresnelPower);
+	// Light crosses more glass where the edge curves away, so the colour deepens there.
+	float slope = 1.0 - dot(n, viewDir);
+	vec3 tinted = mix(seen, tint.rgb, tint.a) * mix(vec3(1.0), tint.rgb, clamp(slope * absorption, 0.0, 1.0));
+	float fresnel = pow(slope, fresnelPower);
 	vec2 lightDir = vec2(cos(lightAngle), sin(lightAngle));
 	vec2 rimDir = normalize(n.xy + vec2(1e-5, 0.0));
 	float directional = pow(abs(dot(rimDir, lightDir)), rimSharpness);
@@ -349,7 +352,7 @@ const renderer = {
 		gl.uniform1f(u.pxScale, dp / px);
 		gl.uniform1f(u.extrusion, look.extrusion * dp);
 		gl.uniform1f(u.bevelWidth, look.bevel * dp);
-		for (const k of ["strength", "aberration", "fresnelPower", "rimSharpness", "rimStrength", "rimFloor", "ior"]) gl.uniform1f(u[k], look[k]);
+		for (const k of ["strength", "aberration", "fresnelPower", "rimSharpness", "rimStrength", "rimFloor", "ior", "absorption"]) gl.uniform1f(u[k], look[k]);
 		gl.uniform1f(u.lightAngle, (look.lightAngle * Math.PI) / 180);
 		const pack = (n, of) => {
 			const out = new Float32Array(MAX * n);
@@ -539,7 +542,7 @@ class Surface {
 			bevel: n("bevel"), extrusion: n("extrusion"), density: n("glass-density"), blur: n("glass-blur"),
 			strength: n("glass-strength"), aberration: n("glass-aberration"), lightAngle: n("glass-light-angle"),
 			fresnelPower: n("glass-fresnel-power"), rimSharpness: n("glass-rim-sharpness"), rimStrength: n("glass-rim-strength"),
-			rimFloor: n("glass-rim-floor"), ior: n("glass-ior"),
+			rimFloor: n("glass-rim-floor"), ior: n("glass-ior"), absorption: n("glass-absorption"),
 		};
 		this.grow = n("press-scale") - 1;
 		this.travel = n("glass-merge-travel");
@@ -562,7 +565,7 @@ class Surface {
 		for (const p of this.pieces) {
 			p.el.style.translate = "";
 			const r = p.el.getBoundingClientRect();
-			if (r.width || !p.box) p.box = { x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height };
+			p.box = { x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height };
 		}
 		const boxes = this.pieces.map((p) => p.box).filter((b) => b.w), pad = 16;
 		const left = Math.floor(Math.min(...boxes.map((b) => b.x)) - pad), top = Math.floor(Math.min(...boxes.map((b) => b.y)) - pad);
@@ -584,6 +587,7 @@ class Surface {
 		let x = line[0]?.box.x ?? 0;
 		return this.pieces.map((p) => {
 			const { box, el } = p, i = line.indexOf(p), look = p.now();
+			if (!box.w) return null; // Not on the page yet: a message with nothing in it.
 			const s = { w: box.w * (1 + push(p) * this.grow), h: box.h * (1 + push(p) * this.grow), x: box.x + box.w / 2, y: box.y + box.h / 2, merge: 0, tint: look.tint };
 			s.corners = look.corners.map((c) => lerp(Math.min(c, box.h / 2), look.pressed, p.squish.value));
 			if (moved && i >= 0) {
@@ -684,6 +688,7 @@ export const glass = (roots = document.querySelectorAll("[data-glass]")) => {
 		for (const s of surfaces) s.measure();
 	};
 	addEventListener("resize", resize);
+	addEventListener("scroll", refresh, { capture: true, passive: true });
 	new MutationObserver(() => {
 		settle();
 		for (const s of surfaces) for (const p of s.pieces) p.restyle(false);
@@ -692,7 +697,6 @@ export const glass = (roots = document.querySelectorAll("[data-glass]")) => {
 	if (scene) return;
 
 	// The page behind moves: capture it again while it does.
-	addEventListener("scroll", refresh, { capture: true, passive: true });
 	addEventListener("load", refresh, true);
 	document.fonts.ready.then(refresh);
 	let moving = 0;

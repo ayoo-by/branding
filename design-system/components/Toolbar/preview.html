@@ -1,4 +1,4 @@
-<!-- @dsCard group="Navigation" height=165 subtitle="One glass bar, bottom centre, with four short words" -->
+<!-- @dsCard group="Navigation" height=165 subtitle="Four connected glass buttons, bottom centre" -->
 <!doctype html>
 <html lang="en-GB">
 <head>
@@ -17,8 +17,8 @@
 </head>
 <body>
 <div class="demo">
-  <div class="demo-mesh"><canvas class="hero__mesh" aria-hidden="true"></canvas>
-    <nav class="toolbar" aria-label="Primary" data-glass><div class="toolbar__bar" data-piece><a class="toolbar__item press" href="#home">Home</a><a class="toolbar__item press" href="#blog" aria-current="page">Blog</a><a class="toolbar__item press" href="#about">About</a><button class="toolbar__item press" type="button">Products</button></div></nav>
+  <div class="demo-mesh"><canvas class="hero__mesh" data-sage-mesh aria-hidden="true"></canvas>
+    <nav class="toolbar" aria-label="Primary" data-glass data-connected><a class="toolbar__item" data-piece href="#home">Home</a><a class="toolbar__item" data-piece href="#blog" aria-current="page">Blog</a><a class="toolbar__item" data-piece href="#about">About</a><button class="toolbar__item" data-piece type="button">Products</button></nav>
   </div>
 </div>
 </body>

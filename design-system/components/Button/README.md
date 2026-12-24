@@ -1,11 +1,11 @@
 # Button
 
-The solid button for anything inside a page. The same pill and the same press as glass, without the lens.
+The button for anything inside a page. The same pill and the same press as glass, with a painted edge instead of the lens.
 
 ## Usage
 
 - `.btn`: "Newer" and "Older" around the page count, "Back home" on the 404 page, the tag index.
-- `.btn--primary`: the one main action on a page. quickna.me's "Shorten".
+- `.btn--primary`: the one main action on a page. quickna.me's "Shorten", which sits on the mesh and so is glass: `data-piece` in place of `press`.
 
 ## Markup
 
@@ -23,9 +23,10 @@ The solid button for anything inside a page. The same pill and the same press as
 
 ## Behaviour
 
+- In a page both carry `glass-rim`: light on the upper left and lower right, deeper colour just inside.
 - Corners ride `ease-squish`, growth `ease-press`. Hover lays `state-hover` of the label colour over the fill.
 
 ## Do and Don't
 
 - Do keep to one `.btn--primary` per page.
-- Don't add a shadow, an outline or a glow.
+- Don't add a drop shadow, an outline or a glow.
