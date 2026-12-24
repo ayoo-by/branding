@@ -136,7 +136,6 @@
 	--radius-inner: 6px;
 	--radius-pressed-40: 12px;
 	--radius-pressed-56: 16px;
-	--radius-fab: 16px;
 	--radius-list-outer: 24px;
 	--radius-list-inner: 6px;
 	--corner-extra-small: 4px;
@@ -145,7 +144,6 @@
 	--corner-large-increased: 20px;
 	--size-button-s: 40px;
 	--size-button-m: 56px;
-	--size-fab: 56px;
 	--size-toolbar-bar: 64px;
 	--size-toolbar-item: 56px;
 	--glass-tint-alpha: 0.75;

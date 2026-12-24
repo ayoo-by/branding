@@ -4,7 +4,7 @@ Sage's one material: small tinted lenses for controls that float over the page. 
 
 ## Usage
 
-- The theme switch, the toolbar with its menu and toast, and the home page's social buttons. Nothing else.
+- The theme switch, the toolbar with its toast, and the home page's social buttons. Nothing else.
 - Only in a layer fixed to the screen. A control inside a page that scrolls is solid, with the same shape and press.
 - Never glass on glass, and never a glass panel with text to read.
 

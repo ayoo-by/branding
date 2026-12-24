@@ -4,7 +4,7 @@ A glass pill with one short message. It comes out of the toolbar's bar and sinks
 
 ## Usage
 
-- "Coming soon", from anything marked `data-coming-soon`: the Ayooby name and "Products and services".
+- "Coming soon", from anything marked `data-coming-soon`: the Ayooby name and Products in the toolbar.
 
 ## Markup
 

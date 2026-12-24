@@ -39,7 +39,7 @@ One palette, two complete themes, written as **Material 3 colour roles**. Light 
 - `outline-variant`: decorative hairlines only.
 
 ### Accent roles
-- `primary`: **the brand accent**. Page and article titles, the eyebrow, the first half of a name, links. As a fill it marks **the active piece**: the selected theme, the current toolbar item, the plus button, a filled button. Carries `on-primary`.
+- `primary`: **the brand accent**. Page and article titles, the eyebrow, the first half of a name, links. As a fill it marks **the active piece**: the selected theme, the current toolbar item, a filled button. Carries `on-primary`.
 - `primary-container`: the tint of **every resting piece of glass**, and the fill of the solid buttons on a page. Text selection. Carries `on-primary-container`.
 - `secondary-container`: tags. Carries `on-secondary-container`.
 - `tertiary`: prose list markers and the blockquote rule.
@@ -103,7 +103,7 @@ The one material, drawn by `js/glass.js`. It is for **controls that float**, and
 - **Press:** the corners square off to `radius-pressed-40` or `-56`, the piece grows by `press-scale`, and the neighbours in its group give way so the row keeps its width. It never darkens and never ripples. A quick tap still shows, because a release waits for `press-release`.
 - **Selection:** the tint and the shape change together. In a connected group the selected button is a full pill between squarer neighbours.
 - **Merging:** pieces run together only while one is travelling (`glass-merge-travel`), and separate at rest.
-- **Hidden pieces bead out** of the piece that owns them and sink back in: menu items out of the plus button, the toast out of the toolbar. Their content appears last.
+- **Hidden pieces bead out** of the piece that owns them and sink back in: the toast comes out of the toolbar. Their content appears last.
 
 ### Markup
 ```html
@@ -112,7 +112,7 @@ The one material, drawn by `js/glass.js`. It is for **controls that float**, and
   <button data-piece>…</button>
 </div>
 ```
-`data-glass` is one surface, `data-piece` a shape in it, `data-connected` makes the pieces give way to each other. `data-from="id"` hides a piece until it has `data-out`, then beads it out of that one. CSS lays the pieces out and sets their look through `--tint`, `--alpha`, `--pressed`, `--bevel`, `--extrusion` and the border radius; the script reads those. Give things that should never run together separate `data-glass` surfaces, as the toolbar's bar and its plus button have.
+`data-glass` is one surface, `data-piece` a shape in it, `data-connected` makes the pieces give way to each other. `data-from="id"` hides a piece until it has `data-out`, then beads it out of that one. CSS lays the pieces out and sets their look through `--tint`, `--alpha`, `--pressed`, `--bevel`, `--extrusion` and the border radius; the script reads those. Give things that should never run together separate `data-glass` surfaces.
 
 ### Fallbacks
 Without script or WebGL, and under Reduce Transparency, Increase Contrast or forced colours, `css/sage.css` draws every piece as a tinted pane with a rim (`glass-rim`), and `:active` does the press. Under the last three the tint is opaque.
@@ -125,7 +125,6 @@ Without script or WebGL, and under Reduce Transparency, Increase Contrast or for
 - **Squarer when pressed** (`radius-pressed-40`, `radius-pressed-56`). A change of state is a change of shape.
 - **Connected groups** share seams: `space-seam` apart, `radius-inner` at the seams, round at the two ends.
 - **Lists are one block, split:** `radius-list-outer` on the outside corners, `radius-list-inner` between rows, `space-cells` of canvas showing through.
-- **The plus button** is the one resting square (`radius-fab`), and turns round when its menu is open.
 - `corner-extra-small` inline code; `corner-medium` code blocks; `corner-large-increased` prose images.
 
 ---
@@ -136,9 +135,9 @@ Without script or WebGL, and under Reduce Transparency, Increase Contrast or for
 Three connected glass buttons (sun, monitor, moon) fixed top right on every page, 40px tall, in a group labelled "Colour theme" with `aria-pressed` tracked. The selected one takes `primary` and becomes a pill. The choice is stored in `localStorage`; System follows the OS live.
 
 ### Toolbar (ayoo.by)
-A glass bar and a plus button, fixed bottom centre on every page. The bar (`size-toolbar-bar`) holds Home, Blog and About in the `button` style; the current one is a `primary` pill in `button-emphasized`. The bar takes the text alpha.
+One glass bar (`size-toolbar-bar`), fixed bottom centre on every page. It holds Home, Blog, About and Products in the `button` style; the current one is a `primary` pill in `button-emphasized`. The bar takes the text alpha.
 
-The plus opens a menu above it: "Ayoo by Labs" and "Products and services". It is a popover, so it opens without script, and Escape or a click elsewhere closes it. The plus turns 45 degrees into a cross and goes round while the menu is open.
+Products has no page yet, so it is a button that shows the toast. Four short words is the limit: the bar has to fit a 320px screen.
 
 ### Toast
 A glass pill that beads out of the toolbar's bar, says one short thing ("Coming soon") and sinks back after 2.6s. `role="status"`; it takes no clicks, so no links or errors in it.
@@ -222,8 +221,8 @@ The site speaks in the first person, plainly, in British English ("Colour theme"
 
 ## 11. Iconography, Shapes & Brand Mark
 
-- **Icons** are 21 Lucide icons (ISC) on a 24px grid at `stroke-width` 1.8, round caps and joins, `stroke="currentColor"`, inlined as `<svg class="ico" aria-hidden="true">`. Set `color`, never a fill.
-- The set: social (github, linkedin, twitter, telegram, instagram, mail, globe, rss); theme (sun, monitor, moon); navigation (arrow-up-right, arrow-left, arrow-right, chevron-right, plus); meta (calendar, clock, sparkles, tag); Labs (flask).
+- **Icons** are 20 Lucide icons (ISC) on a 24px grid at `stroke-width` 1.8, round caps and joins, `stroke="currentColor"`, inlined as `<svg class="ico" aria-hidden="true">`. Set `color`, never a fill.
+- The set: social (github, linkedin, twitter, telegram, instagram, mail, globe, rss); theme (sun, monitor, moon); navigation (arrow-up-right, arrow-left, arrow-right, chevron-right); meta (calendar, clock, sparkles, tag); Labs (flask).
 - Put the accessible name on the link or button, never the icon.
 - **Shapes** are eight Material 3 Expressive shapes (`shapes/`, Apache-2.0): clover-4, cookie-4, cookie-9, flower, gem, pill, soft-burst, sunny. The sites no longer show them; they stay for covers and other artwork. Decoration only: never give one a meaning or use one as an icon.
 - **Brand mark:** a minimal monoline double-headed eagle after the Eagle of Saladin, with a faintly tinted heraldic shield body. Embed `eagle-mark.svg` inline and colour it with CSS (`primary` in both themes); the shield tint follows `currentColor`. `eagle-light.svg` and `eagle-dark.svg` are self-contained tiles; the vector is the source of truth for the PNGs. Below about 32px the feather and tail lines blur, but the heads and shield hold.

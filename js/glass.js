@@ -550,20 +550,7 @@ class Surface {
 		new MutationObserver((list) => {
 			for (const p of this.pieces) if (list.some((m) => m.target === p.el)) p.restyle(true);
 		}).observe(root, { subtree: true, attributes: true, attributeFilter: ["aria-pressed", "data-out"] });
-		// Pieces in a popover come out when it opens. A closed popover has no layout to measure, and
-		// the button that opened it can look different while it is open.
-		root.addEventListener("beforetoggle", (e) => e.newState === "open" || this.flag(e.target, false), true);
-		root.addEventListener("toggle", (e) => {
-			if (e.newState === "open") {
-				this.measure();
-				this.flag(e.target, true);
-			}
-			for (const p of this.pieces) p.restyle(true);
-		}, true);
 		this.measure();
-	}
-	flag(within, on) {
-		for (const p of this.pieces) if (within.contains(p.el)) p.el.toggleAttribute("data-out", on);
 	}
 	dirty() {
 		passes.add(this);

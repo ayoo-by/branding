@@ -13,7 +13,7 @@ values from here and never restate them.
 | `tokens/tokens.css` | Built from both. Custom properties plus the font faces; import it, don't edit it. |
 | `css/sage.css` | The components both sites share: focus, press, glass, theme switch, button, the name on the mesh. |
 | `fonts/` | Variable Fraunces and Inter (latin, latin-ext), SIL Open Font Licence. |
-| `icons/` | The 21 Lucide icons Sage uses, stroke 1.8, ISC licence. |
+| `icons/` | The 20 Lucide icons Sage uses, stroke 1.8, ISC licence. |
 | `shapes/` | Eight Material 3 Expressive shapes for covers and artwork, Apache-2.0. |
 | `js/` | `glass.js`, which draws the glass and starts the mesh gradient (ported from [Material Glass](https://github.com/Rahkeen/MaterialGlass), MIT), and `stripe-gradient.js`, the WebGL gradient itself (third-party, no licence stated). |
 | `eagle-*.svg`, `png/` | The brand mark. |
