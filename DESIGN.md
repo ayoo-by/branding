@@ -1,6 +1,6 @@
 # Design System: Sage
 
-Sage is the design language of Ayooby, ayoo.by and quickna.me: warm beige by day, deep navy by night, with one sage-green accent carried across both. Version 3 has two layers. **The page** is flat and solid: beige or navy canvas, editorial serif names, tonal rows. **The controls float over it as Material Glass**: small tinted lenses that bend what passes behind them, square off under a press, and pour out of one another when something opens. Behind the home page and quickna.me an animated mesh gradient fills the screen and gives the glass something to bend. It is hand-built, framework-free and fully usable without JavaScript.
+Sage is the design language of Ayooby, ayoo.by and quickna.me: warm beige by day, deep navy by night, with one sage-green accent carried across both. Version 3 has two layers. **The page** is flat and solid: beige or navy canvas, editorial serif names, tonal rows. **The controls float over it as Material Glass**: small tinted lenses that bend what passes behind them, square off under a press, and pour out of one another when something opens. Behind the home page and quickna.me an animated mesh gradient fills the screen and gives the glass something to bend. It is hand-built and framework-free, and ayoo.by reads and navigates without JavaScript.
 
 These are the usage rules for designers and agents. Every token lives in `tokens/tokens.json` (and the CSS springs in `tokens/motion.json`), so the rules name tokens (`primary`, `glass-tint-alpha`, `radius-pressed-56`) instead of repeating what they hold. Where this document and the code disagree, the code wins and this document gets fixed.
 
@@ -185,7 +185,7 @@ Three solid fields stacked as one list: `surface` fill, `size-button-m` tall, a 
 
 - **Springs** drive the glass (`spring-*`, damping ratio then stiffness, read from the tokens): `spring-press` for growth, `spring-squish` for corners, `spring-shove` for the neighbours, `spring-checked` for selection, `spring-expand` and `spring-collapse` for pieces coming out and going back.
 - **CSS curves** (`tokens/motion.json`) are the same springs sampled for everything else: `ease-press`, `ease-squish`, `ease-checked` and `ease-effects`, each with its own `duration-*`. Colour and opacity use `ease-effects`, which never overshoots.
-- **Entrances:** `.enter` rises 22px on the home page, quickna.me and the 404 page, staggered by `--d`. **Reveals:** `[data-reveal]` does the same once it scrolls into view. Content hides only when `html` has the `js` class, so **pages are fully usable without JavaScript**.
+- **Entrances:** `.enter` rises 22px on the home page, quickna.me and the 404 page, staggered by `--d`. **Reveals:** `[data-reveal]` does the same once it scrolls into view. Content hides only when `html` has the `js` class, so **every page reads without JavaScript**. The theme switch and quickna.me's form need it to work.
 - **Performance:** animate `scale`, `translate`, `rotate`, `opacity` and `border-radius`; colour may cross-fade. The glass draws only when something changes: a spring, a scroll, a mesh frame.
 - **Reduced motion (non-negotiable):** the mesh never starts, springs jump to their end, and entrances show in their final state.
 
