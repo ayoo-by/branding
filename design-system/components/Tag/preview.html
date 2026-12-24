@@ -1,4 +1,4 @@
-<!-- @dsCard group="Content" height=230 subtitle="M3 chips in secondary-container, squarer than the buttons" -->
+<!-- @dsCard group="Content" height=135 subtitle="Small sage pills that name a topic" -->
 <!doctype html>
 <html lang="en-GB">
 <head>
@@ -9,17 +9,13 @@
   .demo { padding: 1.5rem; }
   .note { margin-top: .85rem; font-size: .82rem; color: var(--on-surface-variant); }
   .note code { font-family: var(--font-mono); font-size: .92em; color: var(--on-surface); }
-  .demo-row { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
-  .demo .tag.demo-hover::before { opacity: var(--state-hover); }
-  .demo .tag.demo-press { border-radius: var(--corner-extra-small); }
+  .demo .demo-press { border-radius: var(--pressed); scale: var(--press-scale); }
 </style>
 </head>
 <body>
 <div class="demo">
-  <div class="tags" style="margin-top:0"><span class="tag">nginx</span><span class="tag">security</span><span class="tag">networking</span></div>
-  <p class="note">On a card: plain spans, up to three.</p>
-  <div class="tags"><a class="tag" href="#nginx">nginx</a><a class="tag demo-hover" href="#security">security</a><a class="tag demo-press" href="#linux">linux</a></div>
-  <p class="note">In a post header: links. Hovered draws the state layer; pressed morphs to <code>corner-extra-small</code>.</p>
+  <div class="tags" style="margin-top:0"><a class="tag press" href="#nginx">nginx</a><a class="tag press" href="#security">security</a><a class="tag press demo-press" href="#linux">pressed</a></div>
+  <p class="note"><code>on-secondary-container</code> on <code>secondary-container</code>. Spans in a row, links in a post's header.</p>
 </div>
 </body>
 </html>

@@ -12,8 +12,8 @@ The centred head of a post or page: a backlink, a `primary` title and the meta r
 <header class="article__head" data-reveal>
   <a class="backlink" href="/blog/">... All posts</a>
   <h1>Running HTTP/3 on a hardened NGINX</h1>
-  <div class="article__meta"><span class="mi">... 12 November 2026</span><span class="mi">... 6 min read</span></div>
-  <div class="tags" style="justify-content:center;margin-top:1.1rem"><a class="tag" href="/tags/nginx/">nginx</a></div>
+  <div class="meta"><span class="mi">... 12 November 2026</span><span class="mi">... 6 min read</span></div>
+  <div class="tags"><a class="tag press" href="/tags/nginx/">nginx</a></div>
 </header>
 ```
 
@@ -24,4 +24,4 @@ The centred head of a post or page: a backlink, a `primary` title and the meta r
 
 ## Do and Don't
 
-- Do spell dates out here ("12 November 2026", "6 min read"); cards abbreviate.
+- Do spell dates out here ("12 November 2026", "6 min read"); rows abbreviate.

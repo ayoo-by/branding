@@ -1,0 +1,34 @@
+<!-- @dsCard group="Navigation" height=335 subtitle="Glass bar and plus button, with the menu that comes out of it" -->
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Toolbar preview</title>
+<style>
+  body { min-height: 0; }
+  .demo { padding: 1.5rem; }
+  .note { margin-top: .85rem; font-size: .82rem; color: var(--on-surface-variant); }
+  .note code { font-family: var(--font-mono); font-size: .92em; color: var(--on-surface); }
+  .demo-mesh { position: relative; isolation: isolate; overflow: hidden; }
+  .demo-mesh .hero__mesh { position: absolute; }
+  .demo-mesh { padding: 1.5rem; border-radius: var(--radius-list-outer); display: grid; justify-items: center; }
+  /* The open menu, which the site shows as a popover above the plus button. */
+  .demo-open { display: grid; gap: .75rem; justify-items: end; }
+  .demo-open .menu { position: static; display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-seam); margin: 0; }
+  .demo .toolbar__more { border-radius: var(--radius-full); }
+  .demo .toolbar__more .ico { rotate: 45deg; }
+  .demo .theme-switch, .demo .toolbar { position: static; translate: none; }
+</style>
+</head>
+<body>
+<div class="demo">
+  <div class="demo-mesh"><canvas class="hero__mesh" aria-hidden="true"></canvas>
+    <div class="demo-open">
+      <div class="menu" data-glass><a class="menu__item" data-piece href="#labs"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg> Ayoo by Labs</a><button class="menu__item" type="button" data-piece><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg> Products and services</button></div>
+      <nav class="toolbar" aria-label="Primary"><div data-glass><div class="toolbar__bar" data-piece><a class="toolbar__item press" href="#home">Home</a><a class="toolbar__item press" href="#blog" aria-current="page">Blog</a><a class="toolbar__item press" href="#about">About</a></div></div><div data-glass><button class="toolbar__more" type="button" data-piece aria-label="More" title="More"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button></div></nav>
+    </div>
+  </div>
+  <p class="note">The plus turns round and becomes a cross while its menu is open.</p>
+</div>
+</body>
+</html>

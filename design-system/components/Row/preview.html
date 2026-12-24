@@ -1,0 +1,40 @@
+<!-- @dsCard group="Content" height=610 subtitle="A list as one rounded block, split by thin gaps" -->
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Row preview</title>
+<style>
+  body { min-height: 0; }
+  .demo { padding: 1.5rem; }
+  .note { margin-top: .85rem; font-size: .82rem; color: var(--on-surface-variant); }
+  .note code { font-family: var(--font-mono); font-size: .92em; color: var(--on-surface); }
+  .demo .demo-press { border-radius: var(--pressed); }
+</style>
+</head>
+<body>
+<div class="demo">
+  <div class="rows">
+    <a class="row press" href="#post">
+      <h3>Running HTTP/3 on a hardened NGINX</h3>
+      <div class="meta"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg> 12 Nov 2026</span><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 min</span></div>
+      <p>What it took to turn on QUIC, and the defaults I changed along the way.</p>
+      <div class="tags"><span class="tag">nginx</span><span class="tag">security</span></div>
+    </a>
+    <a class="row press demo-press" href="#post">
+      <h3>Signing your own kernels</h3>
+      <div class="meta"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg> 4 Nov 2026</span><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 9 min</span></div>
+      <p>Secure Boot with my own keys, and what broke.</p>
+      <div class="tags"><span class="tag">linux</span><span class="tag">security</span></div>
+    </a>
+    <a class="row press" href="#post">
+      <h3>A link shortener on Workers</h3>
+      <div class="meta"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg> 28 Oct 2026</span><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 min</span></div>
+      <p>One file, one KV store and a strict content security policy.</p>
+      <div class="tags"><span class="tag">cloudflare</span></div>
+    </a>
+  </div>
+  <p class="note">The middle row is pressed: its corners round to <code>radius-pressed-56</code>.</p>
+</div>
+</body>
+</html>

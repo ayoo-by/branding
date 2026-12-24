@@ -1,10 +1,10 @@
 # Backlink
 
-A `primary` text link led by a left arrow, back to the post list or home: "All posts" on a post, "Back home" on the 404 page.
+A `primary` text link led by a left arrow, back to the post list: "All posts" on a post.
 
 ## Usage
 
-- One per page, at the top of a post header or under the 404 lead.
+- One per page, at the top of a post header.
 
 ## Markup
 
@@ -18,7 +18,7 @@ A `primary` text link led by a left arrow, back to the post list or home: "All p
 
 ## Behaviour
 
-- The arrow nudges 3px left on hover, on the fast spatial spring. Never underlined.
+- The arrow nudges 3px left on hover, on `ease-squish`. Never underlined.
 
 ## Do and Don't
 

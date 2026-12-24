@@ -1,45 +1,41 @@
 # Glass
 
-Liquid Glass, Sage's material for chrome that floats over content: a translucent fill, a backdrop blur with saturation and contrast, a 1px rim and a specular top line.
+Sage's one material: small tinted lenses for controls that float over the page. Ported from Material Glass.
 
 ## Usage
 
-- The navbar (regular), the toast (deep) and the hero stages (clear). Nothing else is glass.
-- Only over something: the mesh gradient on the home page and quickna.me, the faint shapes and scrolling content on inner pages. Over flat `surface` alone it reads as a pale box.
-- The clear hero stages take the lens from `branding/js/backdrop.js`: their glass moves to a clipped `.lens` layer with a drawn rim, and in Chromium bends the mesh along the edges (see Hero).
-- Anything placed on glass (nav links, the nav theme switch, hero social chips) takes `glass-overlay`, or `glass-overlay-strong` when hovered or pressed. Never glass on glass.
-- Tint one control per glass surface at most: the hero theme switch, in `primary`.
+- The theme switch, the toolbar with its menu and toast, and the home page's social buttons. Nothing else.
+- Only in a layer fixed to the screen. A control inside a page that scrolls is solid, with the same shape and press.
+- Never glass on glass, and never a glass panel with text to read.
 
 ## Markup
 
 ```html
-<div class="glass">...</div>
-<div class="glass glass--deep">...</div>
-<div class="glass glass--clear">...</div>
+<div data-glass data-connected>
+  <button data-piece>...</button>
+  <button data-piece>...</button>
+</div>
+<div class="toast" data-piece data-from="toolbar-bar">Coming soon</div>
 ```
 
-`.glass` adds no padding, layout or text colour; the consumer provides them. It sets `border-radius: corner-large-increased`; components restate the recipe at their own radius (the navbar and toast at `corner-full`, the stages at `corner-extra-extra-large`).
+`data-glass` is one surface and `data-piece` a shape in it. `data-connected` makes the pieces give way to a press. `data-from="id"` hides a piece until it has `data-out`, then beads it out of that one. Then `glass()` from `js/glass.js`.
 
 ## Tokens
 
-| Variant | Fill | Backdrop | Shadow |
-| --- | --- | --- | --- |
-| Regular | `glass-fill` | `blur(glass-blur) saturate(glass-saturate) contrast(glass-range)` | `glass-shadow` |
-| Deep | `glass-fill-deep` | `blur(glass-blur-deep) saturate(glass-saturate) contrast(glass-range)` | `glass-shadow-deep` |
-| Clear | `glass-fill-clear` | `blur(glass-blur-clear) saturate(glass-saturate-clear)` | none on the stages |
-
-Every variant adds `inset 0 0 0 1px glass-rim` and `inset 0 1px 0 0 glass-highlight` to its `box-shadow`, so the rim and the specular line follow the radius. Dark glass is the navy canvas, not grey.
+| Property | Token |
+| --- | --- |
+| `--tint` | `primary-container` at rest, `primary` when active |
+| `--alpha` | `glass-tint-alpha` with an icon, `glass-tint-alpha-text` with words |
+| `--pressed` | `radius-pressed-40` or `radius-pressed-56`, by height |
+| `--bevel`, `--extrusion` | `glass-bevel-40` or `-56`, `glass-extrusion-40` or `-56`, by height |
 
 ## Behaviour
 
-- Glass does not move on hover. The things on it change instead.
-- Reduce Transparency: glass becomes opaque `surface-container-low` with no backdrop filter.
-- Increase Contrast: the rim becomes `outline`.
-- Where `backdrop-filter` is unsupported, the fill, rim and shadow still render, unblurred.
+- Press: corners square off, the piece grows by `press-scale`, its neighbours give way. It never darkens.
+- Pieces merge only while one is travelling.
+- Without script or WebGL, and under Reduce Transparency, Increase Contrast or forced colours, the CSS draws a tinted pane instead. Under the last three it is opaque.
 
 ## Do and Don't
 
-- Do keep the `-webkit-backdrop-filter` line beside every `backdrop-filter`.
-- Do keep text on glass to `on-surface`, `on-surface-variant` and `primary`.
-- Don't put glass on the canvas with nothing behind it, or on other glass.
-- Don't put neumorphic surfaces on glass, except inside an opaque `surface` tray.
+- Do put things that should never run together in separate `data-glass` surfaces.
+- Don't lower a tint below its alpha token, and don't add a shadow, glow or border.

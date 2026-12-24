@@ -1,4 +1,4 @@
-<!-- @dsCard group="Actions" height=250 subtitle="Raised neumorphic pills that sink inset and square off when pressed" -->
+<!-- @dsCard group="Actions" height=205 subtitle="Solid buttons for the page itself" -->
 <!doctype html>
 <html lang="en-GB">
 <head>
@@ -9,25 +9,16 @@
   .demo { padding: 1.5rem; }
   .note { margin-top: .85rem; font-size: .82rem; color: var(--on-surface-variant); }
   .note code { font-family: var(--font-mono); font-size: .92em; color: var(--on-surface); }
-  /* State stand-ins: what :hover and :active set. */
-  .demo .btn.demo-hover::before { opacity: var(--state-hover); }
-  .demo .btn.demo-press { border-radius: var(--corner-medium); box-shadow: var(--neu-inset-sm); transform: scale(.98); }
-  .demo .btn.demo-press::before { opacity: var(--state-pressed); }
-  .demo .pager { margin-top: .5rem; }
+  .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+  .demo-row + .demo-row { margin-top: 1.25rem; }
+  .demo .demo-press { border-radius: var(--pressed); scale: var(--press-scale); }
 </style>
 </head>
 <body>
 <div class="demo">
-  <nav class="pager" style="justify-content:center;gap:0.6rem" aria-label="Pagination">
-    <a class="btn" href="#page-1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Newer</a>
-    <span class="pill">Page 2 / 3</span>
-    <a class="btn" href="#page-3">Older <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-  </nav>
-  <nav class="pager" style="justify-content:center;gap:0.6rem;margin-top:1.5rem" aria-label="Pagination, states">
-    <a class="btn demo-hover" href="#h">Hovered</a>
-    <a class="btn demo-press" href="#p">Pressed</a>
-  </nav>
-  <p class="note">Hover draws the state layer; pressed sinks to <code>neu-inset-sm</code>, scales to 0.98 and morphs to <code>corner-medium</code>, on the fast spatial spring.</p>
+  <div class="demo-row"><a class="btn press" href="#newer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Newer</a><a class="btn press" href="#older">Older <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="btn press demo-press" href="#pressed">Pressed</a></div>
+  <div class="demo-row"><button class="btn btn--primary press" type="button">Shorten</button><button class="btn btn--primary press demo-press" type="button">Pressed</button></div>
+  <p class="note">A press squares the corners and grows by <code>press-scale</code>. It never darkens.</p>
 </div>
 </body>
 </html>

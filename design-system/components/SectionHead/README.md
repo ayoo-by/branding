@@ -10,16 +10,15 @@ The heading that opens a list page: a `primary` Fraunces title with an optional 
 
 ```html
 <div class="head" data-reveal>
-  <h2>Blog</h2>
+  <h1>Blog</h1>
   <div class="lead">Notes on building software, design decisions, and whatever I'm learning this week.</div>
 </div>
 ```
 
 ## Tokens
 
-- `.head`: `max-width: 60ch`, `2.75rem` above the content.
-- Title: `section-title` in `primary`. Lead: `lead` in `on-surface-variant`, `1.5rem` below.
-- Eyebrow: `eyebrow` in `primary`, uppercase, weight 600, icon `1em`.
+- The page's `44rem` column, `2rem` above the content.
+- Title `section-title` in `primary`; lead `lead` in `on-surface-variant`; eyebrow `eyebrow` in `primary`, icon `1em`.
 
 ## Do and Don't
 

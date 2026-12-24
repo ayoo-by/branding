@@ -1,4 +1,4 @@
-<!-- @dsCard group="Navigation" height=300 subtitle="Newer and older post as neumorphic blocks at opposite ends" -->
+<!-- @dsCard group="Navigation" height=190 subtitle="Newer and older post as one block split down the middle" -->
 <!doctype html>
 <html lang="en-GB">
 <head>
@@ -9,20 +9,14 @@
   .demo { padding: 1.5rem; }
   .note { margin-top: .85rem; font-size: .82rem; color: var(--on-surface-variant); }
   .note code { font-family: var(--font-mono); font-size: .92em; color: var(--on-surface); }
-  .demo .pager { margin-top: .5rem; }
-  .demo .pager a.demo-hover .neu { box-shadow: var(--neu-raised-xl); }
-  .demo .pager a.demo-press .neu { box-shadow: var(--neu-inset); border-radius: var(--corner-large); }
+  .demo .pager { margin-top: 0; }
 </style>
 </head>
 <body>
 <div class="demo">
-  <nav class="pager" aria-label="Post navigation">
-    <div class="prev"><a href="#newer"><span class="neu"><small>← Newer</small><strong>Running HTTP/3 on a hardened NGINX</strong></span></a></div>
-    <div class="next"><a href="#older"><span class="neu"><small>Older →</small><strong>Signing your own kernels for Secure Boot</strong></span></a></div>
-  </nav>
-  <nav class="pager" aria-label="Post navigation, states">
-    <div class="prev"><a class="demo-hover" href="#newer"><span class="neu"><small>← Newer</small><strong>Hovered: extruded to neu-raised-xl</strong></span></a></div>
-    <div class="next"><a class="demo-press" href="#older"><span class="neu"><small>Older →</small><strong>Pressed: inset, corner-large</strong></span></a></div>
+  <nav class="rows pager" aria-label="Post navigation">
+    <a class="row press" href="#newer"><small>← Newer</small><strong>Running HTTP/3 on a hardened NGINX</strong></a>
+    <a class="row press" href="#older"><small>Older →</small><strong>Signing your own kernels</strong></a>
   </nav>
 </div>
 </body>

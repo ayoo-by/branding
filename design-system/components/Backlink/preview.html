@@ -1,4 +1,4 @@
-<!-- @dsCard group="Navigation" height=150 subtitle="Primary arrow link back to the post list or home" -->
+<!-- @dsCard group="Navigation" height=125 subtitle="Primary arrow link back to the post list" -->
 <!doctype html>
 <html lang="en-GB">
 <head>
@@ -10,14 +10,14 @@
   .note { margin-top: .85rem; font-size: .82rem; color: var(--on-surface-variant); }
   .note code { font-family: var(--font-mono); font-size: .92em; color: var(--on-surface); }
   .demo-row { display: flex; gap: 2.5rem; }
-  .demo .backlink.demo-hover .ico { transform: translateX(-3px); }
+  .demo .backlink.demo-hover .ico { translate: -3px; }
 </style>
 </head>
 <body>
 <div class="demo">
   <div class="demo-row">
     <a class="backlink" href="#blog"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> All posts</a>
-    <a class="backlink demo-hover" href="#home"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Back home</a>
+    <a class="backlink demo-hover" href="#blog"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> All posts</a>
   </div>
   <p class="note"><code>primary</code> in <code>link-strong</code>. The arrow nudges 3px left on hover (right: the hover stand-in).</p>
 </div>

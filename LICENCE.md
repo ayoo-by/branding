@@ -49,6 +49,9 @@ Brand Assets, and nothing in this document restricts what their licences allow:
 - `shapes/`: Material 3 Expressive shapes generated from the AndroidX
   MaterialShapes definitions, under the Apache License, Version 2.0
   (`shapes/LICENSE`).
+- `js/glass.js`: its shader, renderer, page capture and springs are ported from
+  Material Glass (github.com/Rahkeen/MaterialGlass), under the MIT License
+  (`js/LICENSE-glass.txt`).
 - `js/stripe-gradient.js`: the WebGL mesh gradient from Stripe's website, as
   extracted and published by Kevin Hufnagl (kevinhufnagl.com), vendored
   unchanged. It states no licence of its own, so this document grants no
