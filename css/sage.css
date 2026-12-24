@@ -30,13 +30,10 @@
    [data-glass] is one floating surface, [data-piece] a shape in it. The engine reads --tint,
    --alpha, --pressed, --bevel, --extrusion and the border radius from here. */
 :where([data-glass]) { position: relative; --bevel: var(--glass-bevel-40); --extrusion: var(--glass-extrusion-40); }
-/* The mesh is smooth and its colours are known, so glass over it can be far clearer than glass that
-   text scrolls under. */
-body:has([data-sage-mesh]) { --clear: var(--glass-tint-alpha-clear); }
 .glass__canvas { position: absolute; z-index: 0; pointer-events: none; }
 [data-piece] {
   --tint: var(--primary-container);
-  --alpha: var(--clear, var(--glass-tint-alpha));
+  --alpha: var(--glass-tint-alpha);
   --pressed: var(--radius-pressed-40);
   --fill: color-mix(in srgb, var(--tint) calc(var(--alpha) * 100%), transparent);
   position: relative; z-index: 1;
@@ -60,8 +57,6 @@ body:has([data-sage-mesh]) { --clear: var(--glass-tint-alpha-clear); }
 
 /* ---- Theme switch: connected glass buttons, top right -------------------- */
 .theme-switch { position: fixed; top: var(--space-screen); right: var(--space-screen); z-index: 50; display: flex; gap: var(--space-seam); }
-/* A short quickna.me scrolls under it. The lens hides that; a plain pane needs the denser tint. */
-.theme-switch:not(.has-glass) { --clear: var(--glass-tint-alpha); }
 .theme-switch [data-piece] { width: 3rem; height: var(--size-button-s); }
 .theme-switch .ico { width: 1.25rem; height: 1.25rem; }
 
@@ -78,10 +73,10 @@ body:has([data-sage-mesh]) { --clear: var(--glass-tint-alpha-clear); }
 .btn--primary { --fill: var(--primary); --pressed: var(--radius-pressed-56); min-height: var(--size-button-m); padding-inline: 1.5rem; color: var(--on-primary); font-weight: 600; }
 
 /* ---- Field: glass to type in, over the mesh -----------------------------------
-   The canvas colour, because the sage tint is for things to press. The hairline is what holds 3:1
-   where the mesh is as pale as the glass. */
+   The canvas colour, because the sage tint is for things to press, and clear, because only the
+   mesh is ever behind it. The hairline is what holds 3:1 where the mesh is as pale as the glass. */
 .field {
-  --tint: var(--surface);
+  --tint: var(--surface); --alpha: var(--glass-tint-alpha-clear);
   width: 100%; height: var(--size-button-m); padding-inline: 1.25rem; text-align: center;
   font: inherit; color: var(--on-surface); border: 1px solid var(--outline);
 }

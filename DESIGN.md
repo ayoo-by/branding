@@ -57,16 +57,16 @@ WCAG 2 ratios, measured. Glass is translucent, so it is measured over the worst 
 | `on-surface` on `surface-container` | 10.2:1 | 13.6:1 | 4.5:1 |
 | `on-surface-variant` on `surface-container` | 5.5:1 | 9.0:1 | 4.5:1 |
 | `on-secondary-container` on `secondary-container` | 6.9:1 | 7.2:1 | 4.5:1 |
-| Icon on glass over a page, `glass-tint-alpha` | 4.0:1 | 3.6:1 | 3:1 |
-| Label on glass over a page, or on a selected piece, `glass-tint-alpha-text` | 4.8:1 | 4.7:1 | 4.5:1 |
-| Label on glass over the mesh, `glass-tint-alpha-clear` | 5.2:1 | 7.2:1 | 4.5:1 |
+| Icon on glass, `glass-tint-alpha` | 4.0:1 | 3.6:1 | 3:1 |
+| Label on glass, or on a selected piece, `glass-tint-alpha-text` | 4.8:1 | 4.7:1 | 4.5:1 |
+| quickna.me's result over the mesh, `glass-tint-alpha-clear` | 5.2:1 | 7.2:1 | 4.5:1 |
 | Placeholder in a glass field over the mesh | 4.7:1 | 7.3:1 | 4.5:1 |
 | A selected piece against a resting one | 3.2:1 | 4.4:1 | 3:1 |
 | `on-surface` on the mesh, worst colour | 5.6:1 | 7.8:1 | 4.5:1 |
 | `primary` on the mesh, worst colour | 3.0:1 | 5.5:1 | 3:1 (large text only) |
 | `on-surface-variant` on the mesh, worst colour | 3.0:1 | not used | Do not use |
 
-So: **glass is only clear over the mesh**, text on glass over a page takes the higher alpha, only the big names use `primary` on the mesh, and everything small on the mesh is `on-surface`. Two pairs sit under 3:1 by design. A row's fill against the canvas (`surface-container` on `surface`) only groups text that already passes, and a tag's fill only backs its label.
+So: **only glass you type in or read on the mesh is clear**, a button has the same tint on every page, words take the higher alpha, only the big names use `primary` on the mesh, and everything small on the mesh is `on-surface`. Two pairs sit under 3:1 by design. A row's fill against the canvas (`surface-container` on `surface`) only groups text that already passes, and a tag's fill only backs its label.
 
 ---
 
@@ -89,18 +89,19 @@ A two-family system: an **editorial display serif** for presence, a **neutral gr
 
 ## 4. Material Glass
 
-The one material, drawn by `js/glass.js`. It is for **controls that float**, and nothing else.
+The one material, drawn by `js/glass.js`. It is for **controls**: the ones that float, and the social buttons.
 
 ### Where it goes
-- **Over the mesh:** the social buttons on the home page, and quickna.me's fields, button and result.
+- **Over the mesh:** quickna.me's fields, button and result.
+- **Social buttons, wherever they sit:** the same glass on the home page's mesh and at the foot of About.
 - **Fixed to the screen, over a page:** the theme switch, the toolbar and what comes out of it.
-- **Never in a page's own content.** A button there has nothing behind it to bend, so it is solid `primary-container` with a painted edge (`glass-rim`): the same shape, the same press, no lens.
+- **Nothing else in a page's own content.** A `.btn` there is solid `primary-container` with a painted edge (`glass-rim`): the same shape, colour and press, no lens.
 - **Never glass on glass.** Every toolbar item is its own piece; there is no bar behind them.
 - Glass needs something behind it. Over the plain canvas it reads as a tinted lozenge, which is fine for a control at the edge of the screen; content passing under it is what brings it to life.
 
 ### How it looks
 - **Tint:** `primary-container` for things to press, `primary` when active, `surface` for things to type in.
-- **How clear:** `glass-tint-alpha-clear` over the mesh, whose colours are known. Over a page anything can scroll behind, so an icon takes `glass-tint-alpha` and words take `glass-tint-alpha-text`. A selected piece always takes `glass-tint-alpha-text`. The CSS goes clear by itself on a page with a `data-sage-mesh` canvas.
+- **How clear:** an icon takes `glass-tint-alpha`; words, and any selected piece, take `glass-tint-alpha-text`. That is the same on every page, mesh or not, so a button never changes colour as you move between pages, and it is dense enough for anything that scrolls behind. `glass-tint-alpha-clear` is only for glass you type in or read on the mesh: quickna.me's fields and result.
 - **Lens:** the edge curves all the way in to the middle of a piece, like a droplet (`glass-bevel-40`, `-56`), and stands `glass-extrusion-40` or `-56` tall, for pieces 40px and 56px high. That curve refracts what is behind it, with a little colour split (`glass-aberration`) and a slight blur (`glass-blur`).
 - **Depth:** the tint deepens where the edge curves away (`glass-absorption`), as thick coloured glass does. It is what shows an edge on plain beige, where a white rim cannot.
 - **Rim:** a thin light from the upper left, mirrored at the lower right (`glass-light-angle`). There is no drop shadow, ever: the edge does that work.
@@ -149,7 +150,7 @@ Products has no page yet, so it is a button that shows the toast. Four short wor
 A glass pill that beads out of Products, says one short thing ("Coming soon") and sinks back after 2.6s. `role="status"`; it takes no clicks, so no links or errors in it.
 
 ### Social buttons
-56px circles, `space-pieces` apart. **On the home page they are connected glass; on a page they are solid** `primary-container` with a painted edge and the same press. 40px on very narrow or very short screens.
+56px circles, `space-pieces` apart. Connected glass, **the same on the home page and at the foot of About**. 40px on very narrow or very short screens.
 
 ### Buttons
 - **`.btn`:** `primary-container`, `size-button-s`. "Newer", "Older", "Back home", the tag index.
@@ -203,7 +204,7 @@ Three glass fields (`.field`), `space-pieces` apart: tinted `surface`, `size-but
 - No emojis as UI furniture; no purple or blue "AI" neon; no gradient text; no custom cursors.
 - No generic placeholder names or fake round stats; no AI copywriting clichés ("Elevate", "Seamless", "Unleash"); no filler UI ("Scroll to explore").
 - **Never a second accent hue.** `tertiary` stays in the sage hue.
-- **Never glass in a page's own content, or on other glass.** Never a glass panel holding more than a sentence or two.
+- **Never glass on other glass**, and no glass in a page's own content but the social buttons. Never a glass panel holding more than a sentence or two.
 - **Never a drop shadow or an outer glow.** Depth is the lens and its rim, or `glass-rim` painted inside a button on the page.
 - **Never a ripple, and never darken a press.** It squares off and grows.
 - **Never let hue alone mark a state.** A press changes shape; a selection changes lightness by 3:1.

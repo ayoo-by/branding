@@ -22,7 +22,7 @@ The site's navigation: four connected glass buttons, Home, Blog, About and Produ
 ## Tokens
 
 - `size-button-m` tall, `space-seam` apart, `space-screen` from the bottom edge, `button` labels.
-- Tint `primary-container` at `glass-tint-alpha-clear` on the home page's mesh, `glass-tint-alpha-text` over a page.
+- Tint `primary-container` at `glass-tint-alpha-text`, on every page.
 - The current one: tint `primary` at `glass-tint-alpha-text`, `button-emphasized`.
 
 ## Behaviour

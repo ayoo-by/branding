@@ -1,12 +1,13 @@
 # Glass
 
-Sage's one material: small, clear, tinted lenses for controls that float. Ported from Material Glass.
+Sage's one material: small, tinted lenses for controls. Ported from Material Glass.
 
 ## Usage
 
-- Over the mesh: the home page's social buttons, and quickna.me's fields, button and result.
+- Social buttons, on the home page's mesh and at the foot of About.
+- Over the mesh: quickna.me's fields, button and result.
 - Fixed to the screen, over a page: the theme switch, and the toolbar with its toast.
-- A control in a page's own content is solid, with a painted edge and the same shape and press.
+- Any other button in a page's own content is solid, with a painted edge and the same shape, colour and press.
 - Never glass on glass, and never a glass panel with more than a sentence or two.
 
 ## Markup
@@ -26,7 +27,7 @@ Sage's one material: small, clear, tinted lenses for controls that float. Ported
 | Property | Token |
 | --- | --- |
 | `--tint` | `primary-container` at rest, `primary` when active, `surface` to type in |
-| `--alpha` | `glass-tint-alpha-clear` over the mesh; over a page `glass-tint-alpha` with an icon, `glass-tint-alpha-text` with words; `glass-tint-alpha-text` when selected |
+| `--alpha` | `glass-tint-alpha` with an icon, `glass-tint-alpha-text` with words or when selected, the same on every page; `glass-tint-alpha-clear` only to type in or read on the mesh |
 | `--pressed` | `radius-pressed-40` or `radius-pressed-56`, by height |
 | `--bevel`, `--extrusion` | `glass-bevel-40` or `-56`, `glass-extrusion-40` or `-56`, by height |
 
