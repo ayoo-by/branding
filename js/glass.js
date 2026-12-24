@@ -489,8 +489,9 @@ class Piece {
 		// A theme change part way through a change of state only swaps the colours it is heading for.
 		if (!animate && this.turn.value !== 1) return void (this.look = this.read());
 		const from = this.now();
-		// A pill's radius is nominal; start and end from the corner it draws.
-		const cap = (l) => ({ ...l, corners: l.corners.map((c) => Math.min(c, this.box.h / 2)) });
+		// A pill's radius is nominal; start and end from the corner it draws. A piece that is not on the
+		// page yet has no height to go by.
+		const cap = (l) => ({ ...l, corners: l.corners.map((c) => Math.min(c, this.box.h / 2 || c)) });
 		this.look = cap(this.read());
 		this.from = cap(from);
 		this.turn.value = animate ? 0 : 1;
