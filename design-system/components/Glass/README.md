@@ -27,7 +27,7 @@ Sage's one material: small, tinted lenses for controls. Ported from Material Gla
 | Property | Token |
 | --- | --- |
 | `--tint` | `primary-container` at rest, `primary` when active, `surface` to type in |
-| `--alpha` | `glass-tint-alpha` with an icon, `glass-tint-alpha-text` with words or when selected, the same on every page; `glass-tint-alpha-clear` only to type in or read on the mesh |
+| `--alpha` | `glass-tint-alpha` for every button, on every page; `glass-tint-alpha-clear` only to type in or read on the mesh |
 | `--pressed` | `radius-pressed-40` or `radius-pressed-56`, by height |
 | `--bevel`, `--extrusion` | `glass-bevel-40` or `-56`, `glass-extrusion-40` or `-56`, by height |
 

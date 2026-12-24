@@ -57,8 +57,7 @@ WCAG 2 ratios, measured. Glass is translucent, so it is measured over the worst 
 | `on-surface` on `surface-container` | 10.2:1 | 13.6:1 | 4.5:1 |
 | `on-surface-variant` on `surface-container` | 5.5:1 | 9.0:1 | 4.5:1 |
 | `on-secondary-container` on `secondary-container` | 6.9:1 | 7.2:1 | 4.5:1 |
-| Icon on glass, `glass-tint-alpha` | 4.0:1 | 3.6:1 | 3:1 |
-| Label on glass, or on a selected piece, `glass-tint-alpha-text` | 4.8:1 | 4.7:1 | 4.5:1 |
+| Label or icon on a glass button, `glass-tint-alpha` | 4.8:1 | 4.7:1 | 4.5:1 |
 | quickna.me's result over the mesh, `glass-tint-alpha-clear` | 5.2:1 | 7.2:1 | 4.5:1 |
 | Placeholder in a glass field over the mesh | 4.7:1 | 7.3:1 | 4.5:1 |
 | A selected piece against a resting one | 3.2:1 | 4.4:1 | 3:1 |
@@ -66,7 +65,7 @@ WCAG 2 ratios, measured. Glass is translucent, so it is measured over the worst 
 | `primary` on the mesh, worst colour | 3.0:1 | 5.5:1 | 3:1 (large text only) |
 | `on-surface-variant` on the mesh, worst colour | 3.0:1 | not used | Do not use |
 
-So: **only glass you type in or read on the mesh is clear**, a button has the same tint on every page, words take the higher alpha, only the big names use `primary` on the mesh, and everything small on the mesh is `on-surface`. Two pairs sit under 3:1 by design. A row's fill against the canvas (`surface-container` on `surface`) only groups text that already passes, and a tag's fill only backs its label.
+So: **only glass you type in or read on the mesh is clear**, a button has the same tint on every page, only the big names use `primary` on the mesh, and everything small on the mesh is `on-surface`. Two pairs sit under 3:1 by design. A row's fill against the canvas (`surface-container` on `surface`) only groups text that already passes, and a tag's fill only backs its label.
 
 ---
 
@@ -97,11 +96,11 @@ The one material, drawn by `js/glass.js`. It is for **controls**: the ones that 
 - **Fixed to the screen, over a page:** the theme switch, the toolbar and what comes out of it.
 - **Nothing else in a page's own content.** A `.btn` there is solid `primary-container` with a painted edge (`glass-rim`): the same shape, colour and press, no lens.
 - **Never glass on glass.** Every toolbar item is its own piece; there is no bar behind them.
-- Glass needs something behind it. Over the plain canvas it reads as a tinted lozenge, which is fine for a control at the edge of the screen; content passing under it is what brings it to life.
+- Glass needs something behind it. Over the plain canvas the curved edge and its deeper colour carry it; the mesh, or content passing under it, brings it to life.
 
 ### How it looks
 - **Tint:** `primary-container` for things to press, `primary` when active, `surface` for things to type in.
-- **How clear:** an icon takes `glass-tint-alpha`; words, and any selected piece, take `glass-tint-alpha-text`. That is the same on every page, mesh or not, so a button never changes colour as you move between pages, and it is dense enough for anything that scrolls behind. `glass-tint-alpha-clear` is only for glass you type in or read on the mesh: quickna.me's fields and result.
+- **How clear:** every button takes `glass-tint-alpha`, on every page, mesh or not. A button never changes colour as you move between pages, and its label reads over anything that scrolls behind. `glass-tint-alpha-clear` is only for glass you type in or read on the mesh: quickna.me's fields and result.
 - **Lens:** the edge curves all the way in to the middle of a piece, like a droplet (`glass-bevel-40`, `-56`), and stands `glass-extrusion-40` or `-56` tall, for pieces 40px and 56px high. That curve refracts what is behind it, with a little colour split (`glass-aberration`) and a slight blur (`glass-blur`).
 - **Depth:** the tint deepens where the edge curves away (`glass-absorption`), as thick coloured glass does. It is what shows an edge on plain beige, where a white rim cannot.
 - **Rim:** a thin light from the upper left, mirrored at the lower right (`glass-light-angle`). There is no drop shadow, ever: the edge does that work.

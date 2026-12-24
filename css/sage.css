@@ -51,7 +51,7 @@
 .has-glass [data-piece]:not(:focus-visible) { box-shadow: none; }
 .has-glass [data-piece]:active { scale: none; }
 /* The selected piece, and a page's one main action. */
-[data-piece]:is([aria-pressed="true"], [aria-current="page"], .btn--primary) { --tint: var(--primary); --alpha: var(--glass-tint-alpha-text); color: var(--on-primary); }
+[data-piece]:is([aria-pressed="true"], [aria-current="page"], .btn--primary) { --tint: var(--primary); color: var(--on-primary); }
 /* A piece that comes out of another one: the engine brings its content in last. */
 .has-glass [data-from] { opacity: 0; }
 

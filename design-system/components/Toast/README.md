@@ -16,7 +16,7 @@ It sits in the same `data-glass` surface as the toolbar.
 
 ## Tokens
 
-- `size-button-m`, `button`, tint `primary-container` at `glass-tint-alpha-text`.
+- `size-button-m`, `button`, tint `primary-container` at `glass-tint-alpha`.
 
 ## Behaviour
 
