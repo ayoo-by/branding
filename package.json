@@ -4,7 +4,7 @@
 	"type": "module",
 	"scripts": {
 		"build": "bun scripts/build.ts",
-		"check": "bun scripts/build.ts --check",
+		"check": "bun scripts/build.ts --check && bun test",
 		"design-system": "bun scripts/design-system.ts"
 	}
 }

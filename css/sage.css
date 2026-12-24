@@ -1,0 +1,110 @@
+/* Sage's shared components: what ayoo.by and quickna.me both show. The theme imports this file
+   after tokens.css; quickname inlines both. js/glass.js draws the glass; without it, or when the
+   reader asks for less transparency or more contrast, this file draws each piece as a tinted
+   pane. */
+
+/* ---- Focus ----------------------------------------------------------------- */
+:is(a, button, input, [tabindex]):focus-visible { outline: 3px solid var(--on-surface); outline-offset: 2px; }
+:where(a:focus-visible) { border-radius: var(--corner-small); }
+/* A control can sit on anything, so its ring has the canvas colour on both sides. */
+:is([data-piece], .press):focus-visible { box-shadow: 0 0 0 7px var(--surface); z-index: 2; }
+
+/* ---- Press -------------------------------------------------------------------
+   Everything that is pressed does the same thing: its corners square off to --pressed and it
+   grows. It never darkens. --fill is its colour; the pointer lays 8% of the content over it. */
+[data-piece], .press {
+  background-color: var(--fill);
+  transition:
+    border-radius var(--duration-squish) var(--ease-squish),
+    scale var(--duration-press) var(--ease-press),
+    background-color var(--duration-effects) var(--ease-effects),
+    color var(--duration-effects) var(--ease-effects);
+}
+.press { position: relative; }
+:is(a, button):is([data-piece], .press):active { border-radius: var(--pressed); scale: var(--press-scale); }
+@media (hover: hover) {
+  :is(a, button):is([data-piece], .press):hover:not(:active) { background-color: color-mix(in srgb, currentColor calc(var(--state-hover) * 100%), var(--fill)); }
+}
+
+/* ---- Glass -------------------------------------------------------------------
+   [data-glass] is one floating surface, [data-piece] a shape in it. The engine reads --tint,
+   --alpha, --pressed, --bevel, --extrusion and the border radius from here. */
+:where([data-glass]) { position: relative; --bevel: var(--glass-bevel-40); --extrusion: var(--glass-extrusion-40); }
+.glass__canvas { position: absolute; z-index: 0; pointer-events: none; }
+[data-piece] {
+  --tint: var(--primary-container);
+  --alpha: var(--glass-tint-alpha);
+  --pressed: var(--radius-pressed-40);
+  --fill: color-mix(in srgb, var(--tint) calc(var(--alpha) * 100%), transparent);
+  position: relative; z-index: 1;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-full);
+  color: var(--on-primary-container);
+  -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur));
+  box-shadow: var(--glass-rim);
+}
+.has-glass [data-piece] {
+  --fill: transparent;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  transition: background-color var(--duration-effects) var(--ease-effects), color var(--duration-effects) var(--ease-effects);
+}
+.has-glass [data-piece]:not(:focus-visible) { box-shadow: none; }
+.has-glass [data-piece]:active { scale: none; }
+/* A piece that comes out of another one: the engine brings its content in last. */
+.has-glass [data-from] { opacity: 0; }
+
+/* ---- Theme switch: connected glass buttons, top right -------------------- */
+.theme-switch { position: fixed; top: var(--space-screen); right: var(--space-screen); z-index: 50; display: flex; gap: var(--space-seam); }
+/* Half the height, not --radius-full: CSS would scale the small corners away to fit a huge one. */
+.theme-switch { --end: calc(var(--size-button-s) / 2); }
+.theme-switch [data-piece] { width: 3rem; height: var(--size-button-s); border-radius: var(--radius-inner); }
+.theme-switch [data-piece]:first-of-type { border-start-start-radius: var(--end); border-end-start-radius: var(--end); }
+.theme-switch [data-piece]:last-of-type { border-start-end-radius: var(--end); border-end-end-radius: var(--end); }
+.theme-switch [data-piece][aria-pressed="true"] { --tint: var(--primary); color: var(--on-primary); border-radius: var(--end); }
+.theme-switch .ico { width: 1.25rem; height: 1.25rem; }
+
+/* ---- Button: solid, for the page itself ----------------------------------- */
+.btn {
+  --fill: var(--primary-container); --pressed: var(--radius-pressed-40);
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: var(--size-button-s); padding: 0.5rem 1rem;
+  border-radius: var(--radius-full);
+  color: var(--on-primary-container); font-weight: 500; font-size: 0.95rem;
+}
+.btn .ico { width: 1.25rem; height: 1.25rem; }
+.btn--primary { --fill: var(--primary); --pressed: var(--radius-pressed-56); min-height: var(--size-button-m); padding-inline: 1.5rem; color: var(--on-primary); font-weight: 600; }
+
+/* ---- Hero: names straight on the mesh gradient -----------------------------
+   The library colours the mesh from --gradient-color-1..4; the CSS gradient shows when it does
+   not run. js/glass.js paints the same gradient behind the glass, so change both together. */
+.hero__mesh {
+  position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; display: block;
+  --gradient-color-1: var(--mesh-1); --gradient-color-2: var(--mesh-2);
+  --gradient-color-3: var(--mesh-3); --gradient-color-4: var(--mesh-4);
+  background: linear-gradient(135deg, var(--mesh-3) 0%, var(--mesh-1) 38%, var(--mesh-4) 70%, var(--mesh-2) 100%);
+}
+.hero__name { margin: 0; font-size: clamp(2.6rem, min(13vw, 13vh), 6.8rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; }
+/* The first part takes primary, which the mesh's darkest sage only allows at this size. The right
+   padding keeps the italic's last letter from being clipped. */
+.hero__fn { color: var(--primary); }
+.hero__ln { color: var(--on-surface); font-style: italic; font-weight: 400; padding-right: 0.12em; }
+
+/* ---- Entrance --------------------------------------------------------------- */
+@keyframes rise { from { opacity: 0; translate: 0 22px; } }
+.enter { animation: rise var(--duration-press) var(--ease-press) var(--d, 0s) backwards; }
+
+/* ---- Accessibility settings -------------------------------------------------- */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  [data-piece] { --fill: var(--tint); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  [data-piece], .press { border: 1px solid var(--outline); }
+}
+@media (forced-colors: active) {
+  [data-piece], .press { border: 1px solid ButtonText; }
+  [aria-pressed="true"], [aria-current="page"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+}

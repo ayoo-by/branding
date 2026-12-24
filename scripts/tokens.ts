@@ -46,7 +46,7 @@ function plain(v: string): boolean {
 	return depth === 0;
 }
 
-// Loads tokens/motion.json: the M3 Expressive springs. The Design System page has no motion family, so they live
+// Loads tokens/motion.json: the glass springs as CSS curves. The Design System page has no motion family, so they live
 // beside tokens.json and are built into tokens.css only.
 export function loadMotion(path: string): Family {
 	const m = JSON.parse(readFileSync(path, "utf8")) as Family;

@@ -93,7 +93,7 @@ if (import.meta.main) {
 			source: "github",
 			repo: "ayoo-by/branding",
 			...(brandingRef ? { ref: brandingRef } : {}),
-			paths: { tokens: ["tokens/tokens.json", "tokens/motion.json"], fonts: ["fonts/"], assets: ["eagle-*.svg", "png/", "favicons/", "icons/", "shapes/"], docs: ["DESIGN.md", "design-system/"] },
+			paths: { tokens: ["tokens/tokens.json", "tokens/motion.json"], fonts: ["fonts/"], assets: ["eagle-*.svg", "png/", "favicons/", "icons/", "shapes/"], docs: ["DESIGN.md", "css/", "js/", "design-system/"] },
 			theme: { repo: "ayoo-by/ayoo.by", path: "themes/sage", ...(themeRef ? { ref: themeRef } : {}) },
 			synced: new Date().toISOString().slice(0, 10),
 		},
@@ -109,12 +109,15 @@ if (import.meta.main) {
 
 	// Component guidelines and previews, then the theme's component stylesheet minus its token import.
 	cpSync(join(root, "design-system", "components"), join(project, "components"), { recursive: true });
-	const css = readFileSync(themeCss, "utf8").replace(/^@import\s+["']sage\/tokens\/tokens\.css["'];\n/m, "");
+	const shared = readFileSync(join(root, "css", "sage.css"), "utf8");
+	const css = readFileSync(themeCss, "utf8")
+		.replace(/^@import\s+["']sage\/tokens\/tokens\.css["'];\n/m, "")
+		.replace(/^@import\s+["']sage\/css\/sage\.css["'];\n/m, () => shared);
 	if (/@import/.test(css)) {
 		console.error("The theme stylesheet has an @import this build does not resolve.");
 		process.exit(1);
 	}
-	const header = `/*\n * Sage component styles: the ayoo.by theme's stylesheet (themes/sage/assets/css/main.css${themeRef ? ` at ${themeRef}` : ""})\n * without its token import. Tokens reach it as custom properties from tokens.css.\n */\n`;
+	const header = `/*\n * Sage component styles: the ayoo.by theme's stylesheet (themes/sage/assets/css/main.css${themeRef ? ` at ${themeRef}` : ""})\n * with css/sage.css inlined and without its token import. Tokens reach it as custom properties from tokens.css.\n */\n`;
 	writeFileSync(join(project, "components", "bundle.css"), header + css);
 
 	// Asset group notes are files; the images themselves are uploads, listed for the publisher.
