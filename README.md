@@ -124,9 +124,11 @@ follows automatically via `currentColor`:
 
 ## Favicons
 
-Generated with RealFaviconGenerator (realfavicon-mcp); ayoo.by serves `favicons/`
-from its site root through the `branding` submodule, and its `<head>` links live in
-`themes/sage/layouts/_partials/head.html`.
+ayoo.by and quickna.me serve the same `favicons/` at the same paths through the
+`branding` submodule, and link them with the same tags. ayoo.by's are in
+`themes/sage/layouts/_partials/head.html`, quickna.me's in `pageHead` in `index.js`.
+There are two looks: the bare eagle for a browser tab, and the eagle on beige for a
+home screen, dock or app list.
 
 - Sources: `eagle-favicon-light.svg` (sage `#51613f`) + `eagle-favicon-dark.svg`
   (sage `#a7bf8f`): transparent marks derived from `eagle-mark.svg` (its `currentColor`
@@ -136,13 +138,22 @@ from its site root through the `branding` submodule, and its `<head>` links live
 - `favicon.ico`: 16, 32 and 48px frames in mid-sage `#7c9067` (between the light and
   dark eagles), transparent, cropped tight. It can't follow the colour scheme, so it
   takes the midpoint.
-- `favicon-96x96.png`, `apple-touch-icon.png`, `web-app-manifest-{192,512}.png`: light
-  sage `#51613f` on transparent.
-- `site.webmanifest`: `background_color` and `theme_color` `#f3f0e7`.
-- To regenerate: re-run `realfavicon_generate` with the same two sources →
-  `output_dir static/`, `path /`, `background_color`/`theme_color #f3f0e7`, then
-  re-crop `favicon.svg` tight to the eagle and rebuild `favicon.ico` in mid-sage:
-  the generator's own output is neither.
+- `favicon-96x96.png`: `favicon.svg` rendered at 96px in the same mid-sage. Neither site
+  links it.
+- `apple-touch-icon.png`, `web-app-manifest-{192x192,512x512}.png`: `eagle-light` on its
+  beige `#f3f0e7`. They stay opaque because a system fills a transparent icon with a
+  colour of its own, and black hides the sage. The eagle sits inside the maskable safe
+  zone, so one file serves as `any` and `maskable`. To rebuild them:
+
+  ```bash
+  cp png/eagle-light-180.png favicons/apple-touch-icon.png
+  cp png/eagle-light-512.png favicons/web-app-manifest-512x512.png
+  sips -z 192 192 png/eagle-light-1024.png --out favicons/web-app-manifest-192x192.png
+  ```
+
+- `site.webmanifest`: ayoo.by serves it as it is. Its `display` is `browser`, so no browser
+  offers to install ayoo.by. quickna.me's Worker takes the same file and sets its own
+  name, description and `display: standalone`, which lets browsers offer the install.
 
 ## Licences
 
