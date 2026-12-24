@@ -34,4 +34,4 @@ The site's navigation: one glass bar with Home, Blog, About and Products, fixed 
 
 - Do stop at four short words: the bar has to fit a 320px screen.
 - Don't make an item glass: it is a fill on the bar.
-- Don't put a button beside the bar. A plus means "create", and the site has nothing to create.
+- Don't put another button beside the bar.

@@ -4,7 +4,7 @@ A round icon link to a profile or an email address: glass on the home page's mes
 
 ## Usage
 
-- Under each name on the home page, and at the foot of About (`layouts/_partials/social.html`). The set comes from `site.Params.social`; Ayooby's two are in `home.html`.
+- Under each name on the home page, and at the foot of About (`layouts/_partials/social.html`). The set comes from `site.Params.social`; Ayooby's (email, GitHub and Ayooby Labs) are in `home.html`.
 
 ## Markup
 
